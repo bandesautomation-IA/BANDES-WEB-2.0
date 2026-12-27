@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BANDES | Desarrollo web, automatización e IA para negocios</title>
+<meta name="claude:search" content="Sitio institucional en español de BANDES, empresa de software. Fondo negro permanente con un extenso panal hexagonal irregular, de hexágonos de distintos tamaños, que recorre la página en diagonal y se desplaza de forma continua en tonos verdes con celeste sutil. Logotipo en forma de H geométrica. Presenta desarrollo web, automatización, sistemas para restaurantes y kioscos, y agentes de IA, con portfolio conceptual y contacto. Incluye planes de páginas web con precios, tabla comparativa y preguntas frecuentes.">
+<meta name="theme-color" content="#050708">
+<meta name="description" content="BANDES desarrolla páginas web, automatizaciones, sistemas para restaurantes y kioscos y agentes de IA para atención al cliente.">
+<meta property="og:title" content="BANDES | Technology. Built for Business.">
+<meta property="og:description" content="Soluciones digitales, sistemas inteligentes y automatización para empresas.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
+<style>
+/* ===== Tokens ===== */
+:root{--bg:#090909;--bg2:#111;--bg3:#1B1B1B;--tx:#F5F5F5;--mu:#999;--tx2:#B8B8B8;--ln:#262626;--f-head:"Space Grotesk","Inter",system-ui,sans-serif;--f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 1.0625rem/1.65 var(--f-body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit;text-decoration:none}p{margin:0;color:var(--tx2);text-wrap:pretty}
+h1,h2,h3{margin:0;font-family:var(--f-head);font-weight:500;letter-spacing:-.03em;line-height:1.1;text-wrap:balance}
+:focus-visible{outline:2px solid var(--tx);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1200px,100% - 40px);margin:0 auto}
+section{padding:110px 0}
+h2{font-size:clamp(2rem,4.4vw,3.5rem);line-height:1.06;letter-spacing:-.04em;max-width:17ch}
+.head{display:grid;gap:20px;margin-bottom:60px}.head p{max-width:52ch;font-size:clamp(1.0625rem,1.5vw,1.2rem);line-height:1.6}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border-radius:99px;font-family:var(--f-body);font-weight:500;font-size:1rem;letter-spacing:-.005em;border:1px solid var(--ln);background:none;color:var(--tx);cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.btn:hover{border-color:#666}
+.btn.w{background:var(--tx);color:#090909;border-color:var(--tx)}.btn.w:hover{background:#fff}
+.btn.sm{min-height:40px;padding:0 18px;font-size:.92rem}
+/* ===== Nav ===== */
+header{position:fixed;top:0;left:0;right:0;z-index:30;padding-top:env(safe-area-inset-top,0px);transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+header.s{background:rgba(5,7,8,.88);backdrop-filter:blur(10px);border-color:var(--ln)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{font-family:var(--f-head);font-weight:600;font-size:1.5rem;letter-spacing:-.05em}
+nav{display:flex;align-items:center;gap:32px}nav a:not(.btn){color:var(--tx2);font-size:.9375rem;transition:color .2s}nav a:not(.btn):hover{color:var(--tx)}
+.mb{display:none;background:none;border:1px solid var(--ln);color:var(--tx);border-radius:12px;width:46px;height:46px;font-size:1.2rem;cursor:pointer}
+/* ===== Hero ===== */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;padding:140px 0 72px;overflow:hidden}
+.hero .wrap{position:relative;z-index:2}
+.hero h1{font-size:clamp(2.7rem,9vw,7rem);font-weight:500;letter-spacing:-.05em;line-height:.98}
+.hero p.l{font-size:clamp(1.1rem,1.7vw,1.3rem);line-height:1.55;max-width:46ch;margin:32px 0 36px;color:#CFCFCF}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+/* ===== Services ===== */
+.sv{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+/* Tarjetas: estado activo = hover (mouse), centro de pantalla (táctil) o foco de teclado */
+.mod{--e:cubic-bezier(.22,.61,.36,1);--mx:50%;--my:0%;position:relative;isolation:isolate;border:1px solid var(--ln);background-color:var(--bg2);border-radius:20px;padding:30px;display:grid;gap:22px;align-content:space-between;-webkit-tap-highlight-color:transparent;transition:translate .5s var(--e),scale .25s var(--e),background-color .5s var(--e),border-color .5s var(--e),box-shadow .5s var(--e)}
+.js .mod.rv{transition:opacity .8s,transform .8s,translate .5s var(--e),scale .25s var(--e),background-color .5s var(--e),border-color .5s var(--e),box-shadow .5s var(--e)}
+.mod::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;opacity:0;transition:opacity .5s var(--e);background:radial-gradient(240px circle at var(--mx) var(--my),rgba(255,255,255,.5),transparent 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.mod:is(.act,:has(:focus-visible)){translate:0 -4px;background-color:#161616;border-color:#363636;box-shadow:0 24px 44px -24px rgba(0,0,0,.9)}
+.mod:is(.act,:has(:focus-visible))::before{opacity:1}
+.mod:active{scale:.99}
+.mod .viz{transition:border-color .5s var(--e)}
+.mod:is(.act,:has(:focus-visible)) .viz{border-color:#333}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.mod .n{font-family:var(--f-head);font-size:.95rem;letter-spacing:.02em;color:var(--mu)}
+.ic{width:44px;height:44px;border:1px solid var(--ln);border-radius:12px;display:grid;place-items:center;color:var(--mu);transition:color .5s var(--e),border-color .5s var(--e),background-color .5s var(--e)}
+.ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.ic svg *{transition:transform .55s var(--e),stroke-dashoffset .7s var(--e)}
+.ic .t{transform-box:fill-box;transform-origin:center}
+.ic .bb{transform-origin:50% 100%;transform:scaleY(.55)}
+.mod:is(.act,:has(:focus-visible)) .ic{color:var(--tx);border-color:#555;background-color:#1b1b1b}
+.mod:is(.act,:has(:focus-visible)) .dw{stroke-dashoffset:0}
+.mod:is(.act,:has(:focus-visible)) .n1{transform:scale(1.3)}
+.mod:is(.act,:has(:focus-visible)) .n2{transform:scale(1.3);transition-delay:.08s}
+.mod:is(.act,:has(:focus-visible)) .n3{transform:scale(1.3);transition-delay:.16s}
+.mod:is(.act,:has(:focus-visible)) .bb{transform:scaleY(1)}
+.mod:is(.act,:has(:focus-visible)) .b2{transition-delay:.08s}
+.mod:is(.act,:has(:focus-visible)) .b3{transition-delay:.16s}
+.mod:is(.act,:has(:focus-visible)) .d1,.mod:is(.act,:has(:focus-visible)) .d2,.mod:is(.act,:has(:focus-visible)) .d3{transform:translateY(-1.6px)}
+.mod:is(.act,:has(:focus-visible)) .d2{transition-delay:.08s}
+.mod:is(.act,:has(:focus-visible)) .d3{transition-delay:.16s}
+@media (hover:none){.mod:is(.act,:has(:focus-visible)){translate:0 -2px}}
+.viz{height:190px;border:1px solid var(--ln);border-radius:14px;background:var(--bg);position:relative;overflow:hidden;padding:14px}
+.mod h3{font-size:clamp(1.4rem,2.2vw,1.65rem);letter-spacing:-.025em;margin:6px 0 12px}
+.mod ul{list-style:none;padding:0;margin:14px 0 22px;display:flex;flex-wrap:wrap;gap:8px}
+.mod li{font-size:.875rem;color:var(--mu);border:1px solid var(--ln);border-radius:99px;padding:3px 12px}
+/* mini mockups */
+.bar{height:8px;border-radius:4px;background:var(--bg3);margin-bottom:8px}.bar.t{background:#ddd;height:16px;width:62%}.bar.b{width:90px;height:22px;border-radius:99px;background:var(--tx);margin-top:12px}
+.ph{position:absolute;right:18px;bottom:-26px;width:84px;height:150px;border:1px solid #3a3a3a;border-radius:14px;background:var(--bg2);padding:10px}
+.nodes{width:100%;height:100%}.nodes path{stroke:#555;fill:none;stroke-width:1;stroke-dasharray:4 4;animation:dash 3s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-32}}
+.nodes rect{fill:var(--bg2);stroke:#444}.nodes text{fill:#bbb;font-size:10px;font-family:inherit}
+.ord{display:grid;gap:7px;font-size:.82rem}.ord div{display:flex;justify-content:space-between;border:1px solid var(--ln);border-radius:8px;padding:7px 10px;background:var(--bg2)}.ord b{font-weight:400;color:var(--mu)}
+.chat{display:grid;gap:7px;font-size:.82rem}.m{padding:7px 11px;border-radius:12px;max-width:80%;background:var(--bg3)}.m.a{justify-self:end;background:var(--tx);color:#090909}
+/* ===== Portfolio ===== */
+.pf{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.pj{border:1px solid var(--ln);border-radius:20px;background:var(--bg2);padding:24px;display:grid;gap:14px;align-content:space-between;min-height:300px;transition:border-color .3s}
+.pj:hover{border-color:#4a4a4a}
+.pj.a{grid-column:span 4}.pj.b{grid-column:span 2}.pj.c{grid-column:span 2}.pj.d{grid-column:span 2}.pj.e{grid-column:span 2}
+.pj small{color:var(--mu);font-size:.875rem}.pj h3{font-size:clamp(1.3rem,2vw,1.5rem);letter-spacing:-.025em;margin:4px 0 8px}.pj .viz{height:auto;min-height:120px;flex:1}
+.pj .in{display:grid;gap:14px}
+/* ===== Sectors ===== */
+.sec{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ln)}
+.sec div{padding:34px 30px 10px 0;border-right:1px solid var(--ln);margin-right:30px}.sec div:last-child{border:0;margin:0}
+.sec h3{font-size:clamp(1.5rem,2.2vw,1.8rem);letter-spacing:-.028em;margin-bottom:22px}
+.sec ul{list-style:none;padding:0;margin:0 0 28px}.sec li{padding:12px 0;border-bottom:1px solid var(--ln);color:var(--tx2)}
+/* ===== Process ===== */
+.pr{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;position:relative}
+.pr::before,.pr::after{content:"";position:absolute;top:7px;left:0;height:1px;background:var(--ln);width:100%}
+.pr::after{background:var(--tx);width:0;transition:width 1.8s ease}.pr.in::after{width:100%}
+.st{position:relative;padding-top:42px}
+.st::before{content:"";position:absolute;top:0;left:0;width:15px;height:15px;border:1px solid var(--tx);border-radius:50%;background:var(--bg);z-index:1}
+.st h3{font-size:1.45rem;letter-spacing:-.025em;margin-bottom:10px}.st span{display:block;color:var(--tx2);font-size:.9375rem;line-height:1.55}
+/* ===== Contact ===== */
+.ct{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.ct h2{font-size:clamp(2.4rem,5.4vw,4.4rem);letter-spacing:-.045em;line-height:1.02;max-width:12ch}
+.ct .info{display:grid;gap:24px;align-content:start}
+form{display:grid;gap:16px;border:1px solid var(--ln);background:var(--bg2);border-radius:20px;padding:30px}
+label{display:grid;gap:7px;font-size:.9375rem;font-weight:500;color:var(--tx2)}
+input,select,textarea{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--ln);border-radius:12px;padding:13px 14px;min-height:48px;width:100%}
+textarea{min-height:110px;resize:vertical}input:focus,select:focus,textarea:focus{outline:1px solid var(--tx)}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+/* Formulario: campos, errores, selector de medio y revisión previa al envío */
+#st{font-size:.92rem;color:#ff9b9b}#st:empty{display:none}
+.fld{display:grid;gap:7px}
+.er{display:none;font-size:.875rem;line-height:1.4;color:#ff9b9b}.er.on{display:block}
+input[aria-invalid=true],select[aria-invalid=true],textarea[aria-invalid=true]{border-color:#ff9b9b}
+.cnt{font-size:.85rem;color:var(--mu);text-align:right}
+fieldset{border:0;padding:0;margin:0;min-width:0}legend{font-size:.9375rem;font-weight:500;color:var(--tx2);padding:0;margin-bottom:8px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}.seg label{position:relative;display:inline-flex;font-size:.95rem;color:var(--tx);cursor:pointer}
+.seg input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;padding:0;border:0;opacity:0;cursor:pointer}
+.seg span{padding:10px 18px;border:1px solid var(--ln);border-radius:99px;transition:background-color .3s,color .3s,border-color .3s}
+.seg label:has(input:checked) span{background:var(--tx);color:#090909;border-color:var(--tx)}
+.seg label:has(input:focus-visible) span{outline:2px solid var(--tx);outline-offset:3px}
+#rev{display:none;gap:18px}form.reviewing>:not(#rev){display:none}form.reviewing #rev{display:grid}
+#rev h3{font-size:1.5rem;outline:0}
+.sum{display:grid;gap:10px;margin:0;font-size:.95rem}.sum div{display:grid;grid-template-columns:96px 1fr;gap:12px;border-bottom:1px solid var(--ln);padding-bottom:10px}.sum dt{color:var(--mu)}.sum dd{margin:0;overflow-wrap:anywhere}
+.note{font-size:.9rem;border:1px solid var(--ln);border-radius:12px;padding:12px 14px}
+.ok{display:flex;gap:10px;align-items:flex-start;font-size:.92rem;color:var(--tx)}.ok svg{flex:none;width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
+#cf:empty{display:none}
+.pend{font-size:.875rem;border:1px dashed var(--ln);border-radius:12px;padding:10px 14px}
+footer{border-top:1px solid var(--ln);padding:34px 0;color:var(--mu);font-size:.9rem}footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+/* ===== Dialog ===== */
+dialog{background:var(--bg2);color:var(--tx);border:1px solid #3a3a3a;border-radius:20px;padding:32px;width:min(520px,calc(100% - 32px))}
+dialog::backdrop{background:rgba(0,0,0,.75)}dialog h3{font-size:1.6rem;margin:6px 0 14px}dialog p{margin-bottom:12px}
+/* ===== Reveal ===== */
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s}.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}}
+/* ===== Responsive ===== */
+@media (max-width:960px){
+ section{padding:80px 0}
+ .mb{display:block}
+ nav{display:none;position:absolute;top:76px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--ln);flex-direction:column;align-items:stretch;gap:0;padding:8px 20px 24px}nav.o{display:flex}
+ nav a:not(.btn){padding:16px 0;border-bottom:1px solid var(--ln);font-size:1.1rem}nav .btn{margin-top:20px}
+ .sv,.ct,.sec{grid-template-columns:1fr}.pf{grid-template-columns:1fr 1fr}.pj.a{grid-column:span 2}.pj.b,.pj.c,.pj.d,.pj.e{grid-column:span 1}
+ .sec div{border:0;margin:0;padding:30px 0 0;border-bottom:1px solid var(--ln)}
+ .pr{grid-template-columns:1fr;gap:34px;padding-left:34px}.pr::before,.pr::after{width:1px;height:100%;top:0;left:7px}.pr::after{width:1px;height:0;transition:height 1.8s}.pr.in::after{height:100%;width:1px}
+ .st{padding:0}.st::before{left:-34px;top:4px}
+}
+@media (max-width:600px){.pf{grid-template-columns:1fr}.pj.a,.pj.b,.pj.c,.pj.d,.pj.e{grid-column:span 1}.r2{grid-template-columns:1fr}.btn{width:100%}.hero{padding-bottom:48px}.mod,form{padding:22px}.viz{height:170px}}
+/* ===== Tema BANDES: negro + verde menta / celeste (sobrescribe tokens y superficies) ===== */
+:root{--bg:#050708;--bg2:#0A1011;--bg3:#11191B;--tx:#EAF5F4;--tx2:#B4C4C2;--mu:#8A9C9A;--ln:rgba(142,245,193,.13);--mint:#8EF5C1;--green:#48D6A0;--sky:#72D9F5;--blue:#39A9D6;--grad:linear-gradient(120deg,#48D6A0,#72D9F5)}
+body{background:transparent}
+::selection{background:rgba(114,217,245,.3)}
+:focus-visible{outline-color:var(--sky)}
+.band{border-block:0;background:none}
+header.s{background:rgba(5,7,8,.8);border-color:var(--ln)}
+nav a:not(.btn):hover{color:var(--tx)}
+/* Jerarquía */
+h1,h2{color:#F2FBFA}
+.hero p.l{color:#D3E2E0}
+.head::before{content:"";width:40px;height:2px;border-radius:2px;background:var(--grad)}
+/* Botones: acento verde/celeste y luz que sigue al cursor */
+.btn{position:relative;isolation:isolate;overflow:hidden;border-color:rgba(142,245,193,.24)}
+.btn:hover{border-color:rgba(142,245,193,.55);background-color:rgba(142,245,193,.06)}
+.btn::after{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .35s ease;background:radial-gradient(90px circle at var(--bx,50%) var(--by,50%),rgba(142,245,193,.2),transparent 70%)}
+.btn:hover::after{opacity:1}
+.btn.w{background:var(--grad);color:#041012;border-color:transparent}
+.btn.w:hover{background:var(--grad);filter:brightness(1.07);box-shadow:0 10px 30px -12px rgba(72,214,160,.6)}
+.btn.w::after{background:radial-gradient(90px circle at var(--bx,50%) var(--by,50%),rgba(255,255,255,.35),transparent 70%)}
+.btn[aria-disabled=true]{opacity:.55}
+/* Tarjetas translúcidas con borde y luz cromática */
+.mod,.pj{border-color:rgba(142,245,193,.14);background-color:rgba(12,19,20,.55)}
+.pj{background-color:rgba(12,19,20,.55)}
+.pj:hover{border-color:rgba(114,217,245,.35)}
+.mod::before{background:radial-gradient(240px circle at var(--mx) var(--my),rgba(142,245,193,.7),rgba(114,217,245,.3) 45%,transparent 75%)}
+.mod::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .5s var(--e);background:radial-gradient(320px circle at var(--mx) var(--my),rgba(114,217,245,.09),transparent 70%)}
+.mod:is(.act,:has(:focus-visible)){background-color:rgba(16,26,28,.72);border-color:rgba(142,245,193,.3);box-shadow:0 24px 44px -24px rgba(0,0,0,.9)}
+.mod:is(.act,:has(:focus-visible))::after{opacity:1}
+.mod .n{color:var(--green)}
+.mod li{border-color:rgba(142,245,193,.16);color:var(--tx2)}
+.ic{border-color:rgba(142,245,193,.18);color:var(--tx2)}
+.mod:is(.act,:has(:focus-visible)) .ic{color:var(--mint);border-color:rgba(142,245,193,.45);background-color:rgba(142,245,193,.08)}
+.viz{background:rgba(5,7,8,.55);border-color:rgba(142,245,193,.1)}
+.mod:is(.act,:has(:focus-visible)) .viz{border-color:rgba(114,217,245,.25)}
+.bar.t{background:var(--tx)}.bar.b{background:var(--grad)}
+.ph{border-color:rgba(114,217,245,.3)}
+.nodes path{stroke:rgba(114,217,245,.55)}.nodes rect{stroke:rgba(142,245,193,.4)}.nodes text{fill:var(--tx2)}
+.ord div{background:var(--bg2)}
+.m{background:#13201F}.m.a{background:var(--grad);color:#041012}
+/* Proceso, formulario y diálogo */
+.pr::after{background:var(--grad)}
+.st::before{border-color:var(--green);transition:background-color .6s .6s}.pr.in .st::before{background:var(--green)}
+form{background:rgba(10,16,17,.62)}
+input,select,textarea{background:rgba(5,7,8,.7);border-color:rgba(142,245,193,.16)}
+input:focus,select:focus,textarea:focus{outline:1px solid var(--sky);border-color:var(--sky)}
+.seg span{border-color:rgba(142,245,193,.2)}
+.seg label:has(input:checked) span{background:var(--grad);color:#041012;border-color:transparent}
+.ok svg{stroke:var(--mint)}
+dialog{border-color:rgba(142,245,193,.25)}
+/* ===== Panal orgánico + composición de secciones ===== */
+section{padding:clamp(96px,11vw,168px) 0}
+.hero{padding-bottom:clamp(72px,9vw,120px)}
+main>section:not(.hero){position:relative}
+main>section:not(.hero)::before{content:"";position:absolute;top:0;left:50%;width:min(1200px,calc(100% - 40px));height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(142,245,193,.24),rgba(114,217,245,.2),transparent)}
+.band{border-block:0;background:none}
+.head{margin-bottom:clamp(48px,6vw,80px)}
+.sv,.pf{gap:24px}
+.mod{padding:34px;background-color:rgba(12,19,20,.62)}
+.pj{padding:28px;background-color:rgba(12,19,20,.62)}
+.ct{gap:clamp(40px,6vw,96px)}
+/* Soluciones: composición distinta (título fijo a la izquierda, filas a la derecha) */
+#soluciones .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(40px,7vw,110px);align-items:start}
+#soluciones .head{position:sticky;top:120px;margin:0}
+#soluciones .sec{grid-template-columns:1fr;border-top:0}
+#soluciones .sec>div{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);column-gap:36px;align-content:start;border:0;border-top:1px solid var(--ln);margin:0;padding:36px 0}
+#soluciones .sec>div:last-child{border-bottom:1px solid var(--ln)}
+#soluciones .sec h3{grid-column:1;grid-row:1/3;margin:0}
+#soluciones .sec ul{grid-column:2;grid-row:1;margin:0 0 22px}
+#soluciones .sec a.btn{grid-column:2;grid-row:2;justify-self:start}
+@media (max-width:960px){
+ #soluciones .wrap{display:block}#soluciones .head{position:static;margin-bottom:48px}
+ #soluciones .sec>div{grid-template-columns:1fr}
+ #soluciones .sec h3,#soluciones .sec ul,#soluciones .sec a.btn{grid-column:1;grid-row:auto}
+ #soluciones .sec h3{margin-bottom:18px}
+}
+@media (min-width:961px) and (max-width:1100px){
+ #soluciones .sec>div{grid-template-columns:1fr}
+ #soluciones .sec h3,#soluciones .sec ul,#soluciones .sec a.btn{grid-column:1;grid-row:auto}
+ #soluciones .sec h3{margin-bottom:18px}
+}
+@media (max-width:600px){.mod,.pj{padding:24px}}
+/* ===== Fondo global: negro liso + panal diagonal en movimiento (canvas fijo detrás de todas las secciones) ===== */
+html{background:#050708}
+.hx{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:block}
+.hero{flex-direction:column;align-items:stretch}
+.hero-mark{position:relative;z-index:2;display:grid;place-items:center;margin:auto;padding-block:clamp(20px,4svh,48px)}
+.bandes-logo{display:block;width:clamp(96px,17svh,150px);height:auto;overflow:visible}
+.bandes-logo polygon{fill:#EAF5F4}
+
+/* ===== Planes de desarrollo web (#planes) y preguntas frecuentes (#faq) ===== */
+#planes,#automatizacion{--ck:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+#planes .head h2{max-width:20ch}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch}
+.plan{--e:cubic-bezier(.22,.61,.36,1);--rd:0s;--mx:50%;--my:0%;position:relative;isolation:isolate;display:flex;flex-direction:column;gap:22px;min-width:0;padding:34px;border:1px solid rgba(142,245,193,.14);border-radius:20px;background-color:rgba(12,19,20,.62);transition:translate .5s var(--e),background-color .5s var(--e),border-color .5s var(--e),box-shadow .5s var(--e)}
+.js .plan.rv{transition:opacity .55s var(--rd),transform .55s var(--rd),translate .5s var(--e),background-color .5s var(--e),border-color .5s var(--e),box-shadow .5s var(--e)}
+.plan::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;opacity:0;transition:opacity .5s var(--e);background:radial-gradient(240px circle at var(--mx) var(--my),rgba(142,245,193,.7),rgba(114,217,245,.3) 45%,transparent 75%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.plan.f{margin-block:-18px;padding-block:52px;border-color:rgba(114,217,245,.38);background-color:rgba(14,26,28,.82);box-shadow:0 32px 64px -36px rgba(72,214,160,.45)}
+.plan.f::before{opacity:.9;background:var(--grad)}
+.plan:has(:focus-visible){translate:0 -4px;border-color:rgba(142,245,193,.3)}
+@media (hover:hover){
+ .plan:hover{translate:0 -4px;border-color:rgba(142,245,193,.3);background-color:rgba(16,26,28,.74);box-shadow:0 24px 44px -24px rgba(0,0,0,.9)}
+ .plan.f:hover{border-color:rgba(114,217,245,.55);box-shadow:0 36px 70px -34px rgba(72,214,160,.55)}
+ .plan:not(.f):hover::before{opacity:1}
+}
+.pl-tag{font:600 .72rem/1 var(--f-head);letter-spacing:.1em;padding:7px 12px;border-radius:99px;background:var(--grad);color:#041012}
+.plan h3{font-size:clamp(1.5rem,2.3vw,1.85rem);letter-spacing:-.03em;margin:0 0 10px}
+.pl-ul{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.pl-ul li{position:relative;padding-left:28px;font-size:.95rem;line-height:1.45;color:var(--tx2)}
+.pl-ul li::before{content:"";position:absolute;left:0;top:.2em;width:16px;height:16px;background:var(--green);-webkit-mask:var(--ck) center/contain no-repeat;mask:var(--ck) center/contain no-repeat}
+.pl-cta{margin-top:auto;padding-top:6px}.pl-cta .btn{width:100%}
+/* Comparador */
+.cmpw{border:1px solid rgba(142,245,193,.14);border-radius:20px;background-color:rgba(12,19,20,.62);padding:6px 32px 10px}
+.cmp{width:100%;border-collapse:collapse}
+.cmp th,.cmp td{padding:18px 14px;text-align:center;border-top:1px solid var(--ln);font-size:.95rem;font-weight:400}
+.cmp thead th{border-top:0;padding-top:26px;padding-bottom:18px;font:500 1.15rem/1.2 var(--f-head);letter-spacing:-.02em;color:var(--tx)}
+.cmp thead th:first-child{width:28%}
+.cmp tbody th{text-align:left;font-weight:500;color:var(--tx2)}
+.cmp .f{background:rgba(114,217,245,.05)}
+.cmp thead .f{color:var(--mint)}
+.cmp svg{width:20px;height:20px;stroke:var(--green);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.cmp .no{color:var(--mu);opacity:.55}
+.cmp .v{font-family:var(--f-head);font-weight:500;color:var(--tx)}
+.cmp em{display:block;font-style:normal;font-size:.8rem;line-height:1.35;color:var(--mu);margin-top:4px}
+.pl-note{margin-top:28px;max-width:86ch;font-size:.875rem;line-height:1.6;color:var(--mu);padding-left:16px;border-left:2px solid rgba(142,245,193,.25)}
+#pl-pend{margin-top:16px;max-width:86ch}
+/* Preguntas frecuentes */
+#faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(40px,7vw,110px);align-items:start}
+#faq .head{position:sticky;top:120px;margin:0}
+.fq{--e:cubic-bezier(.22,.61,.36,1);border-bottom:1px solid var(--ln)}
+.fq-i{border-top:1px solid var(--ln)}
+.fq-i h3{margin:0;font:inherit;letter-spacing:inherit}
+.fq-q{display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%;min-height:68px;padding:20px 0;background:none;border:0;color:var(--tx);font:500 clamp(1.05rem,1.7vw,1.2rem)/1.35 var(--f-head);letter-spacing:-.02em;text-align:left;cursor:pointer;transition:color .25s}
+@media (hover:hover){.fq-q:hover{color:var(--mint)}}
+.fq-q i{position:relative;flex:none;width:32px;height:32px;border:1px solid rgba(142,245,193,.2);border-radius:50%;transition:border-color .3s,background-color .3s}
+.fq-q i::before,.fq-q i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;background:currentColor;translate:-50% -50%;transition:transform .35s var(--e)}
+.fq-q i::after{transform:rotate(90deg)}
+.fq-i.o .fq-q i{border-color:rgba(142,245,193,.5);background-color:rgba(142,245,193,.08)}
+.fq-i.o .fq-q i::after{transform:rotate(0)}
+.fq-a{display:grid}
+.js .fq-a{grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .45s var(--e),visibility 0s .45s}
+.js .fq-i.o .fq-a{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .45s var(--e),visibility 0s}
+.fq-c{overflow:hidden;min-height:0}
+.fq-b{display:grid;gap:10px;max-width:62ch;padding:0 52px 26px 0}
+.fq-b p,.fq-b li{font-size:1rem;line-height:1.65}
+.fq-b ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.fq-b li{color:var(--tx2)}.fq-b li b{font-weight:500;color:var(--tx)}
+@media (max-width:1100px){.plan{padding:28px}.plan.f{padding-block:46px}}
+@media (max-width:960px){
+ .plans{grid-template-columns:1fr;max-width:640px;margin-inline:auto;gap:20px}
+ .plan.f{margin-block:0;padding-block:34px}
+ #faq .wrap{display:block}#faq .head{position:static;margin-bottom:48px}
+}
+@media (max-width:700px){
+ .cmpw{padding:6px 18px}
+ .cmp thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ .cmp,.cmp tbody{display:block}
+ .cmp tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 6px;padding:18px 0;border-top:1px solid var(--ln)}
+ .cmp tbody tr:first-child{border-top:0}
+ .cmp th,.cmp td{border:0;padding:0}
+ .cmp tbody th{grid-column:1/-1;margin-bottom:12px;font-size:.95rem}
+ .cmp td{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;text-align:center;padding:10px 4px;border-radius:10px}
+ .cmp td::before{content:attr(data-l);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
+ .cmp td.f{background:rgba(114,217,245,.07)}
+ .cmp td.f::before{color:var(--mint)}
+ .cmp em{margin:0}
+}
+@media (max-width:600px){.plan{padding:24px}.plan.f{padding-block:28px}.fq-b{padding-right:8px}}
+
+/* ===== Rendimiento ===== */
+.js .rv{transition:opacity .55s,transform .55s}
+.js .mod.rv{transition:opacity .55s,transform .55s,translate .5s var(--e),scale .25s var(--e),background-color .5s var(--e),border-color .5s var(--e),box-shadow .5s var(--e)}
+.js .rv.ni{transition:none!important}
+/* Línea de proceso: se anima con transform (compositor) en lugar de width/height (layout en cada cuadro) */
+.pr::after{width:100%;transform:scaleX(0);transform-origin:0 50%;transition:transform 1.8s ease}
+.pr.in::after{width:100%;transform:scaleX(1)}
+@media (max-width:960px){.pr::after{width:1px;height:100%;transform:scaleY(0);transform-origin:50% 0;transition:transform 1.8s}.pr.in::after{width:1px;height:100%;transform:scaleY(1)}}
+/* La animación de nodos solo corre cuando está visible */
+.nodes:not(.run) path{animation-play-state:paused}
+/* En pantallas táctiles el header no desenfoca el fondo animado (fondo casi opaco, mismo aspecto) */
+@media (hover:none),(pointer:coarse){header.s{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(5,7,8,.96)}}
+
+/* ===== Catálogo simplificado: tarjetas con detalles desplegables y comparador plegable ===== */
+.pl-hd{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.pl-hd h3{margin:0}
+.pl-tag{position:absolute;top:0;left:50%;translate:-50% -50%;white-space:nowrap}
+.pl-ds{margin-top:10px;font-size:1rem;line-height:1.5}
+.pl-price{display:grid;gap:10px}
+.pl-amt{margin:0;color:var(--mu);font-size:.95rem}
+.pl-amt b{font:500 clamp(2rem,3vw,2.5rem)/1.1 var(--f-head);letter-spacing:-.045em;color:var(--tx)}
+.plan.f .pl-amt b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.pl-from{margin-right:.15em}.pl-cur{margin-left:.1em}
+.pl-pn{margin:0;font-size:.875rem;line-height:1.5;color:var(--mu)}
+.pl-more{display:grid}
+.pl-tg{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;padding:0 12px;background:none;border:0;border-top:1px solid var(--ln);color:var(--mint);font:inherit;font-size:.95rem;font-weight:500;cursor:pointer;transition:color .25s}
+.pl-tg::after{content:"";flex:none;width:8px;height:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .3s var(--e)}
+.plan.x .pl-tg::after{transform:translateY(2px) rotate(-135deg)}
+html:not(.js) .pl-tg{display:none}
+.pl-x{display:grid}
+.js .pl-x{grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .45s var(--e),visibility 0s .45s}
+.js .plan.x .pl-x{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .45s var(--e),visibility 0s}
+.pl-xc{overflow:hidden;min-height:0}
+.pl-xb{display:grid;gap:22px;padding:14px 0 6px;border-top:1px solid var(--ln)}
+.pl-xb h4{margin:0 0 10px;font:500 .78rem/1.2 var(--f-head);letter-spacing:.09em;text-transform:uppercase;color:var(--mint)}
+.pl-xb p{margin:0;font-size:.92rem;line-height:1.55}
+.pl-xs{min-width:0}
+.pl-ul.dot li::before{top:.62em;left:5px;width:5px;height:5px;border-radius:50%;-webkit-mask:none;mask:none;background:var(--mu)}
+.plans:has(.plan.x){align-items:start}
+.cmpacc{margin-top:clamp(40px,6vw,72px)}
+.cmpacc .fq-b{max-width:none;padding:0 0 26px}
+.cmpacc .cmpw{border:0;background:none;padding:0;min-width:0}
+
+/* ===== Automatización empresarial (#automatizacion) ===== */
+#automatizacion .head h2{max-width:20ch}
+.au-card{--e:cubic-bezier(.22,.61,.36,1);--mx:50%;--my:0%;position:relative;isolation:isolate;display:grid;gap:clamp(20px,2.6vw,30px);padding:clamp(22px,3.4vw,44px);border-radius:24px;border:1px solid rgba(142,245,193,.16);
+ background:radial-gradient(620px 260px at 100% 0%,rgba(114,217,245,.13),transparent 70%),radial-gradient(520px 280px at 0% 100%,rgba(72,214,160,.11),transparent 70%),linear-gradient(155deg,rgba(18,32,34,.74),rgba(8,14,15,.64) 55%,rgba(12,24,26,.72));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 44px 90px -54px rgba(72,214,160,.4)}
+/* borde luminoso (degradado menta → celeste) y luz que sigue al cursor */
+.au-card::before,.au-pa::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(135deg,rgba(142,245,193,.8),rgba(114,217,245,.14) 38%,rgba(114,217,245,0) 62%,rgba(142,245,193,.5));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.au-card::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .5s var(--e);background:radial-gradient(440px circle at var(--mx) var(--my),rgba(114,217,245,.1),transparent 62%)}
+@media (hover:hover){.au-card:hover::after{opacity:1}}
+.au-card [hidden]{display:none!important}
+.au-title{margin:0;font-size:clamp(1.5rem,2.6vw,2.1rem);letter-spacing:-.035em}
+.au-bn{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.au-bn li{display:flex;align-items:center;gap:14px;min-width:0;padding:14px 16px;border:1px solid rgba(142,245,193,.13);border-radius:14px;background:rgba(255,255,255,.03);font-size:.95rem;line-height:1.4;color:var(--tx);transition:border-color .35s var(--e),background-color .35s var(--e)}
+.au-bn .ic{flex:none;width:40px;height:40px;color:var(--mint)}
+@media (hover:hover){.au-bn li:hover{border-color:rgba(142,245,193,.4);background-color:rgba(142,245,193,.06)}}
+/* promoción de prueba gratuita */
+.au-trial{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 28px;padding:clamp(18px,2.4vw,26px) clamp(20px,3vw,34px);border-radius:18px;border:1px solid rgba(142,245,193,.34);background:linear-gradient(110deg,rgba(72,214,160,.18),rgba(114,217,245,.09) 55%,rgba(5,7,8,.15));box-shadow:0 0 34px -18px rgba(72,214,160,.7)}
+.au-tx{min-width:0;flex:1 1 320px}
+.au-tk{margin:0;font:600 clamp(1.3rem,2.6vw,1.9rem)/1.1 var(--f-head);letter-spacing:.015em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.au-ts{margin:8px 0 0;font-size:1rem;line-height:1.5;color:var(--tx)}
+.au-tn{margin:6px 0 0;font-size:.8125rem;line-height:1.5;color:var(--mu)}
+/* planes */
+.au-plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch}
+.au-pl{position:relative;isolation:isolate;display:flex;flex-direction:column;gap:14px;min-width:0;padding:clamp(20px,2.4vw,30px);border:1px solid rgba(142,245,193,.17);border-radius:18px;background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.012));transition:translate .45s var(--e),border-color .45s var(--e),box-shadow .45s var(--e)}
+@media (hover:hover){.au-pl:hover{translate:0 -3px;border-color:rgba(142,245,193,.4);box-shadow:0 24px 44px -28px rgba(0,0,0,.9)}.au-pa:hover{box-shadow:0 34px 64px -32px rgba(72,214,160,.6)}}
+.au-pa{border-color:rgba(114,217,245,.4);background:linear-gradient(160deg,rgba(72,214,160,.14),rgba(114,217,245,.06) 60%,rgba(255,255,255,.01));box-shadow:0 30px 60px -36px rgba(72,214,160,.5)}
+.au-pa::before{background:var(--grad);opacity:.9}
+.au-badge{position:absolute;top:0;left:50%;translate:-50% -50%;white-space:nowrap;padding:7px 14px;border-radius:99px;background:var(--grad);color:#041012;font:600 .72rem/1 var(--f-head);letter-spacing:.1em}
+.au-pl h4{margin:0;font:500 1.15rem/1.2 var(--f-head);letter-spacing:-.01em;color:var(--tx2)}
+.au-pp{margin:0;color:var(--mu);font-size:1rem}
+.au-pp b{font:500 clamp(2.2rem,3.6vw,3rem)/1 var(--f-head);letter-spacing:-.045em;color:var(--tx)}
+.au-pa .au-pp b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.au-pp b.q{font-size:clamp(1.5rem,2.4vw,1.9rem);letter-spacing:-.03em}
+.au-py{margin:-4px 0 0;font:500 1.1rem var(--f-head);color:var(--tx)}
+.au-sv{margin:0;width:fit-content;max-width:100%;padding:8px 14px;border-radius:99px;border:1px solid rgba(142,245,193,.45);background:rgba(72,214,160,.16);box-shadow:0 0 22px -10px rgba(72,214,160,.9);font-weight:600;font-size:.95rem;line-height:1.35;color:var(--mint)}
+.au-pn{margin:0;font-size:.85rem;line-height:1.5;color:var(--mu)}
+.au-pl .pl-ul{font-size:.9rem;gap:9px;margin-bottom:6px}
+.au-pl .pl-ul li{font-size:.92rem}
+.au-pl .btn{margin-top:auto;width:100%}
+/* microinteracciones de los botones de la tarjeta */
+.au-card .btn{transition:background-color .25s,color .25s,border-color .25s,box-shadow .35s var(--e),translate .3s var(--e),scale .2s var(--e),filter .25s}
+.au-card .btn::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.22) 50%,transparent 65%);translate:-120% 0;transition:translate .65s var(--e)}
+@media (hover:hover){.au-card .btn:hover{translate:0 -2px}.au-card .btn:hover::before{translate:120% 0}}
+.au-card .btn:active{scale:.97;translate:0 0}
+.au-note{margin:0;text-align:center;font-size:.875rem;line-height:1.5;color:var(--mu)}
+/* funcionalidades (desplegable) */
+.au-more{display:grid}
+.au-tg{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:50px;padding:0 12px;background:none;border:0;border-top:1px solid var(--ln);color:var(--mint);font:inherit;font-size:.95rem;font-weight:500;cursor:pointer;transition:color .25s}
+.au-tg::after{content:"";flex:none;width:8px;height:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .3s var(--e)}
+.au-card.x .au-tg::after{transform:translateY(2px) rotate(-135deg)}
+html:not(.js) .au-tg{display:none}
+.au-x{display:grid}
+.js .au-x{grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .45s var(--e),visibility 0s .45s}
+.js .au-card.x .au-x{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .45s var(--e),visibility 0s}
+.au-xc{overflow:hidden;min-height:0}
+.au-xb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(24px,4vw,56px);padding:18px 0 6px;border-top:1px solid var(--ln)}
+.au-xs{min-width:0}
+.au-xs h4{margin:0 0 10px;font:500 .78rem/1.2 var(--f-head);letter-spacing:.09em;text-transform:uppercase;color:var(--mint)}
+.au-xs p{margin:0;font-size:.95rem;line-height:1.55}
+.au-st{display:block;width:fit-content;max-width:100%;margin-top:6px;padding:3px 10px;border:1px solid var(--ln);border-radius:99px;font-size:.74rem;line-height:1.4;letter-spacing:.03em;color:var(--mu)}
+#au-pend{margin-top:16px;max-width:86ch}
+.au-fh{margin:clamp(56px,7vw,96px) 0 20px;font-size:clamp(1.6rem,3vw,2.3rem);letter-spacing:-.035em}
+@media (max-width:960px){.au-plans{grid-template-columns:1fr;gap:26px}.au-xb{grid-template-columns:1fr}}
+@media (max-width:700px){.au-bn{grid-template-columns:1fr;gap:8px}.au-bn li{padding:9px 12px;gap:12px;font-size:.92rem}.au-bn .ic{width:32px;height:32px}.au-trial{gap:14px}.au-ts{font-size:.95rem}}
+@media (max-width:600px){.au-trial .btn{width:100%}}
+
+/* ===== Submenú «Productos» en la barra de navegación ===== */
+.dd{--e:cubic-bezier(.22,.61,.36,1);position:relative}
+.dd-b{display:inline-flex;align-items:center;gap:7px;padding:0;background:none;border:0;color:var(--tx2);font:inherit;font-size:.9375rem;cursor:pointer;transition:color .2s}
+.dd-b:hover,.dd.o .dd-b{color:var(--tx)}
+.dd-b svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--e)}
+.dd.o .dd-b svg{transform:rotate(180deg)}
+.dd-m{position:absolute;top:calc(100% + 20px);left:50%;translate:-50% 8px;z-index:2;width:max-content;min-width:320px;max-width:calc(100vw - 32px);list-style:none;margin:0;padding:8px;border:1px solid rgba(142,245,193,.24);border-radius:16px;background:linear-gradient(160deg,rgba(14,26,28,.97),rgba(7,12,13,.97));box-shadow:0 28px 60px -26px rgba(72,214,160,.5),inset 0 1px 0 rgba(255,255,255,.07);opacity:0;visibility:hidden;transition:opacity .25s var(--e),translate .3s var(--e),visibility 0s .3s}
+.dd-m::before{content:"";position:absolute;left:0;right:0;top:-20px;height:20px}
+.dd.o .dd-m{opacity:1;visibility:visible;translate:-50% 0;transition-delay:0s}
+nav .dd-m a{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:11px;color:var(--tx2);font-size:.95rem;line-height:1.3;transition:background-color .25s,color .25s}
+nav .dd-m a::after{content:"";flex:none;margin-left:auto;width:7px;height:7px;border-right:1.5px solid currentColor;border-top:1.5px solid currentColor;rotate:45deg;opacity:0;translate:-4px 0;transition:opacity .25s,translate .25s var(--e)}
+.dd-n{flex:none;width:22px;font:500 .72rem/1 var(--f-head);font-variant-numeric:tabular-nums;letter-spacing:.08em;color:var(--mint);opacity:.8}
+@media (hover:hover){nav .dd-m a:hover{background-color:rgba(142,245,193,.08);color:var(--tx)}nav .dd-m a:hover::after{opacity:.9;translate:0 0}}
+nav .dd-m a:focus-visible{background-color:rgba(142,245,193,.08);color:var(--tx);outline:2px solid var(--mint);outline-offset:-2px}
+@media (min-width:961px) and (max-width:1120px){nav{gap:22px}}
+@media (max-width:960px){
+ nav{max-height:calc(100vh - 76px);max-height:calc(100dvh - 76px - env(safe-area-inset-top,0px));overflow-y:auto;overscroll-behavior:contain}
+ .dd{border-bottom:1px solid var(--ln)}
+ .dd-b{width:100%;justify-content:space-between;padding:16px 0;font-size:1.1rem}
+ .dd-b svg{width:16px;height:16px}
+ nav .dd .dd-m,nav .dd.o .dd-m{position:static;translate:none;width:auto;min-width:0;max-width:none;margin:0;padding:0 0 10px;border:0;border-radius:0;background:none;box-shadow:none;opacity:1;visibility:visible;transition:none}
+ nav .dd .dd-m{display:none}
+ nav .dd.o .dd-m{display:grid;gap:2px;animation:ddin .3s var(--e)}
+ .dd-m::before{display:none}
+ nav .dd-m a{padding:13px 12px;font-size:1rem;border:0}
+ nav .dd-m a::after{display:none}
+}
+@keyframes ddin{from{opacity:0;translate:0 -6px}}
+/* ===== Botón global de WhatsApp (flotante, esquina inferior derecha) ===== */
+.wa-fab{--e:cubic-bezier(.22,.61,.36,1);position:fixed;z-index:25;right:max(22px,env(safe-area-inset-right,0px));bottom:max(22px,env(safe-area-inset-bottom,0px));isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:0 24px 0 8px;border-radius:99px;border:1px solid rgba(72,214,160,.55);background:linear-gradient(120deg,rgba(16,70,52,.95),rgba(9,34,36,.95));box-shadow:0 14px 34px -14px rgba(72,214,160,.7),0 0 0 1px rgba(5,7,8,.55),inset 0 1px 0 rgba(255,255,255,.12);color:var(--tx);font:inherit;font-size:.95rem;font-weight:500;letter-spacing:-.005em;cursor:pointer;animation:wa-in .6s var(--e) .7s backwards;transition:translate .3s var(--e),scale .2s var(--e),opacity .3s,border-color .3s,box-shadow .35s var(--e)}
+.wa-fab .wi{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--grad);color:#041012;box-shadow:0 0 16px -2px rgba(72,214,160,.8);transition:transform .35s var(--e)}
+.wa-fab .wi svg{width:21px;height:21px;fill:currentColor}
+.wa-fab::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.2) 50%,transparent 70%);translate:-120% 0;transition:translate .7s var(--e)}
+@media (hover:hover){.wa-fab:hover{translate:0 -3px;border-color:rgba(142,245,193,.95);box-shadow:0 0 0 4px rgba(72,214,160,.12),0 20px 40px -14px rgba(72,214,160,.8),inset 0 1px 0 rgba(255,255,255,.14)}.wa-fab:hover::before{translate:120% 0}.wa-fab:hover .wi{transform:rotate(-8deg) scale(1.08)}}
+.wa-fab:active{scale:.96}
+.wa-fab.off{opacity:0;pointer-events:none}
+@keyframes wa-in{from{opacity:0;translate:0 16px}}
+footer{padding-bottom:98px}
+@media (max-width:700px){
+ .wa-fab{right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));width:58px;height:58px;min-height:0;padding:0;gap:0}
+ .wa-fab .wl{display:none}
+ .wa-fab .wi{width:42px;height:42px}
+}
+
+/* ===== Escritorio (>=1024px): Hero a dos columnas, texto + marca, centrado y sin alturas sobrantes ===== */
+@media (min-width:1024px){
+ .hero{flex-direction:row;align-items:center;min-height:clamp(620px,100svh,1100px);padding-top:clamp(160px,21svh,210px);padding-bottom:clamp(44px,6svh,72px)}
+ .hero-mark{position:absolute;top:50%;right:calc((100% - min(1200px,100% - 40px)) / 2);margin:0;padding:0;translate:0 -46%;width:clamp(170px,14vw,280px);pointer-events:none}
+ .hero-mark svg{width:100%;height:auto}
+ .hero-mark::before{content:"";position:absolute;inset:-38%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(72,214,160,.17),rgba(114,217,245,.06) 55%,transparent 74%)}
+}
+/* ===== Botón flotante de WhatsApp: tras el Hero se reduce al ícono (se expande al pasar el mouse) para no tapar contenido ===== */
+.wa-fab .wl{max-width:230px;overflow:hidden;white-space:nowrap;transition:max-width .35s cubic-bezier(.22,.61,.36,1),opacity .25s}
+.wa-fab{transition:translate .3s var(--e),scale .2s var(--e),opacity .3s,border-color .3s,box-shadow .35s var(--e),padding .35s var(--e),gap .35s var(--e)}
+@media (min-width:701px){.wa-fab.compact:not(:hover):not(:focus-visible){padding-right:8px;gap:0}.wa-fab.compact:not(:hover):not(:focus-visible) .wl{max-width:0;opacity:0}}
+</style>
+<link rel="stylesheet" href="Assistant/assistant.css">
+</head>
+<body>
+<canvas id="bandes-bg" class="hx" aria-hidden="true"></canvas>
+<header id="hd"><div class="wrap">
+ <a href="#inicio" class="logo" aria-label="BANDES, inicio">BANDES</a>
+ <button class="mb" id="mb" aria-label="Abrir menú" aria-expanded="false">☰</button>
+ <nav id="nav" aria-label="Principal"><a href="#inicio">Inicio</a><a href="#servicios">Servicios</a><div class="dd" id="dd"><button class="dd-b" id="dd-b" type="button" aria-expanded="false" aria-controls="dd-m">Productos<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ul class="dd-m" id="dd-m"><li><a href="#planes"><span class="dd-n">01</span><span class="dd-t">Desarrollo de páginas web</span></a></li><li><a href="#automatizacion"><span class="dd-n">02</span><span class="dd-t">Aplicación de automatización empresarial</span></a></li><li><a href="#srv-aplicaciones"><span class="dd-n">03</span><span class="dd-t">Aplicaciones y sistemas</span></a></li><li><a href="#srv-agentes"><span class="dd-n">04</span><span class="dd-t">Agentes de inteligencia artificial</span></a></li></ul></div><a href="#soluciones">Soluciones</a><a href="#proyectos">Proyectos</a><a href="#contacto">Contacto</a><a href="#contacto" class="btn w sm">Iniciar un proyecto</a></nav>
+</div></header>
+
+<main>
+<!-- HERO: el fondo es negro liso; el panal en diagonal (#bandes-bg) es fijo y compartido por toda la página -->
+<section class="hero" id="inicio">
+ <div class="hero-mark"><svg class="bandes-logo" viewBox="0 0 419 419" role="img" aria-label="BANDES"><polygon points="0,64 0,351 92,419 92,223 151,261 268,261 327,223 327,419 419,351 419,64 327,0 327,128 251,177 168,177 92,128 92,0"/></svg></div>
+ <div class="wrap">
+  <h1>Technology.<br>Built for Business.</h1>
+  <p class="l">Diseñamos soluciones digitales, desarrollamos sistemas inteligentes y automatizamos procesos para que las empresas trabajen mejor.</p>
+  <div class="row"><a class="btn w" href="#servicios">Conocer nuestros servicios</a><a class="btn" href="#contacto">Hablar con nosotros</a></div>
+ </div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="servicios"><div class="wrap">
+ <div class="head rv"><h2>Cuatro áreas, un solo equipo.</h2><p>Cada servicio resuelve un problema concreto y se conecta con los demás.</p></div>
+ <div class="sv">
+  <article class="mod rv"><div><div class="top"><span class="n">01</span><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18"/><path class="dw" d="M7 14h9" stroke-dasharray="9" stroke-dashoffset="5"/></svg></span></div><h3>Desarrollo web</h3><p>Diseñamos y desarrollamos sitios web modernos, adaptables y optimizados para empresas y comercios.</p><ul><li>Diseño a medida</li><li>SEO</li><li>Móvil</li><li>WhatsApp</li></ul></div>
+   <div class="viz" aria-hidden="true"><div class="bar t"></div><div class="bar" style="width:80%"></div><div class="bar" style="width:55%"></div><div class="bar b"></div><div class="ph"><div class="bar t" style="height:10px"></div><div class="bar"></div><div class="bar" style="width:60%"></div></div></div>
+   <a class="btn sm" href="#contacto" data-s="Desarrollo web">Conocer más</a></article>
+  <article class="mod rv"><div><div class="top"><span class="n">02</span><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 12h4l4.5-5M11 12l4.5 5"/><circle class="t n1" cx="5" cy="12" r="2"/><circle class="t n2" cx="17.5" cy="6" r="2"/><circle class="t n3" cx="17.5" cy="18" r="2"/></svg></span></div><h3>Automatización empresarial</h3><p>Conectamos herramientas y automatizamos tareas para reducir procesos manuales y mejorar la eficiencia operativa.</p><ul><li>Integraciones</li><li>Seguimiento</li><li>Menos errores</li></ul></div>
+   <div class="viz" aria-hidden="true"><svg class="nodes" viewBox="0 0 300 150" preserveAspectRatio="xMidYMid meet"><path d="M70 75 C110 75 110 35 150 35"/><path d="M70 75 C110 75 110 115 150 115"/><path d="M200 35 C230 35 230 75 250 75"/><path d="M200 115 C230 115 230 75 250 75"/><rect x="10" y="62" width="60" height="26" rx="6"/><rect x="150" y="22" width="50" height="26" rx="6"/><rect x="150" y="102" width="50" height="26" rx="6"/><rect x="236" y="62" width="54" height="26" rx="6"/><text x="22" y="79">Pedido</text><text x="160" y="39">CRM</text><text x="157" y="119">Aviso</text><text x="246" y="79">Listo</text></svg></div>
+   <a class="btn sm" href="#contacto" data-s="Automatización empresarial">Conocer más</a></article>
+  <article class="mod rv" id="srv-aplicaciones"><div><div class="top"><span class="n">03</span><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20h18"/><rect class="t bb b1" x="5" y="11" width="3.5" height="9" rx="1"/><rect class="t bb b2" x="10.25" y="6" width="3.5" height="14" rx="1"/><rect class="t bb b3" x="15.5" y="9" width="3.5" height="11" rx="1"/></svg></span></div><h3>Aplicaciones y sistemas</h3><p>Desarrollamos aplicaciones y sistemas personalizados para restaurantes, kioscos y comercios.</p><ul><li>Pedidos</li><li>Ventas</li><li>Productos</li><li>Paneles</li></ul></div>
+   <div class="viz" aria-hidden="true"><div class="ord"><div>#1042 Milanesa x2 <b>En cocina</b></div><div>#1043 Combo kiosco <b>Nuevo</b></div><div>#1044 Ensalada <b>Listo</b></div><div>#1045 2 pizzas <b>Nuevo</b></div></div></div>
+   <a class="btn sm" href="#contacto" data-s="Aplicaciones y sistemas">Conocer más</a></article>
+  <article class="mod rv" id="srv-agentes"><div><div class="top"><span class="n">04</span><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5z"/><circle class="t d1" cx="9" cy="10" r=".9"/><circle class="t d2" cx="12" cy="10" r=".9"/><circle class="t d3" cx="15" cy="10" r=".9"/></svg></span></div><h3>Agentes de inteligencia artificial</h3><p>Implementamos asistentes inteligentes capaces de atender consultas, gestionar solicitudes y automatizar interacciones comerciales.</p><ul><li>24 horas</li><li>WhatsApp</li><li>Derivación humana</li></ul></div>
+   <div class="viz" aria-hidden="true"><div class="chat"><div class="m">¿Tienen opción sin TACC?</div><div class="m a">Sí. ¿Armo tu pedido?</div><div class="m">Quiero hablar con alguien</div><div class="m a">Te paso con un operador.</div></div></div>
+   <a class="btn sm" href="#contacto" data-s="Agentes de IA">Conocer más</a></article>
+ </div>
+</div></section>
+
+<!-- PLANES DE DESARROLLO WEB -->
+<section id="planes"><div class="wrap">
+ <div class="head rv"><h2>Páginas web para impulsar tu negocio</h2><p>Soluciones digitales diseñadas para cada etapa de tu negocio. Elegí el plan que mejor se adapte a tus objetivos.</p></div>
+ <div class="plans">
+  <article class="plan rv" style="--rd:0.0s">
+   <div class="pl-t"><div class="pl-hd"><h3>Plan Basic</h3></div><p class="pl-ds">Una web profesional para presentar tu negocio.</p></div>
+   <div class="pl-price"><p class="pl-amt"><b>$150.000</b> <span class="pl-cur">ARS</span></p></div>
+   <ul class="pl-ul"><li>Hasta 4 secciones.</li><li>Contacto por WhatsApp.</li><li>Diseño adaptable a celulares y computadoras.</li></ul>
+   <div class="pl-more">
+    <button class="pl-tg" type="button" id="tg-basic" aria-expanded="false" aria-controls="dt-basic"><span>Ver detalles</span></button>
+    <div class="pl-x" id="dt-basic" role="region" aria-labelledby="tg-basic"><div class="pl-xc"><div class="pl-xb">
+     <div class="pl-xs"><h4>Todo lo que incluye</h4><ul class="pl-ul"><li>Página web de una sola página</li><li>Hasta 4 secciones</li><li>Diseño personalizado</li><li>Información del negocio y servicios</li><li>Botón directo a WhatsApp</li><li>Ubicación y horarios</li><li>Galería básica de imágenes</li><li>Adaptación a celulares, tablets y computadoras</li><li>SEO inicial</li><li>Publicación de la página</li></ul></div>
+     <div class="pl-xs"><h4>Para quién es</h4><p>Emprendedores, pequeños comercios, profesionales independientes y negocios que necesitan comenzar a tener presencia digital.</p></div>
+     <div class="pl-xs"><h4>Para quién no es</h4><p>Empresas que necesitan catálogos extensos, reservas automatizadas o sistemas administrativos.</p></div>
+     <div class="pl-xs"><h4>Límites del servicio</h4><ul class="pl-ul dot"><li>Una sola página con hasta 4 secciones.</li><li>Galería básica de imágenes.</li></ul></div>
+     <div class="pl-xs"><h4>Sujeto a presupuesto</h4><ul class="pl-ul dot"><li>Nuevas secciones o funcionalidades.</li><li>Modificaciones fuera del alcance contratado.</li></ul></div>
+    </div></div></div>
+   </div>
+   <div class="pl-cta"><a class="btn" href="#contacto" data-plan="basic" data-s="Desarrollo web">Elegir plan Basic</a></div>
+  </article>
+  <article class="plan f rv" style="--rd:0.1s">
+   <div class="pl-t"><div class="pl-hd"><h3>Plan Business</h3><span class="pl-tag">RECOMENDADO</span></div><p class="pl-ds">Una web con catálogo para generar consultas.</p></div>
+   <div class="pl-price"><p class="pl-amt"><b>$280.000</b> <span class="pl-cur">ARS</span></p></div>
+   <ul class="pl-ul"><li>Hasta 6 secciones.</li><li>Catálogo de productos o servicios.</li><li>Formularios y contacto por WhatsApp.</li></ul>
+   <div class="pl-more">
+    <button class="pl-tg" type="button" id="tg-business" aria-expanded="false" aria-controls="dt-business"><span>Ver detalles</span></button>
+    <div class="pl-x" id="dt-business" role="region" aria-labelledby="tg-business"><div class="pl-xc"><div class="pl-xb">
+     <div class="pl-xs"><h4>Todo lo que incluye</h4><ul class="pl-ul"><li>Página web personalizada</li><li>Hasta 6 secciones</li><li>Diseño profesional</li><li>Catálogo interactivo de productos o servicios</li><li>Galería de imágenes interactiva</li><li>Botones de WhatsApp</li><li>Formularios personalizados</li><li>Integración con Google Maps</li><li>Información comercial y horarios</li><li>Adaptación completa a dispositivos móviles</li><li>SEO inicial</li><li>Optimización de velocidad</li><li>Herramientas básicas de medición</li><li>Publicación de la página</li><li>Hasta 2 rondas de modificaciones</li></ul></div>
+     <div class="pl-xs"><h4>Para quién es</h4><p>Talleres mecánicos, restaurantes, tiendas de ropa, empresas de servicios, distribuidoras y comercios que buscan generar más consultas.</p></div>
+     <div class="pl-xs"><h4>Para quién no es</h4><p>Empresas que necesitan plataformas complejas, tiendas online con pagos integrados o sistemas administrativos personalizados.</p></div>
+     <div class="pl-xs"><h4>Límites del servicio</h4><ul class="pl-ul dot"><li>Hasta 6 secciones.</li><li>Hasta 2 rondas de modificaciones.</li></ul></div>
+     <div class="pl-xs"><h4>Sujeto a presupuesto</h4><ul class="pl-ul dot"><li>Nuevas secciones o funcionalidades.</li><li>Modificaciones fuera del alcance contratado.</li><li>Plataformas complejas, tiendas online con pagos integrados y sistemas administrativos personalizados.</li></ul></div>
+    </div></div></div>
+   </div>
+   <div class="pl-cta"><a class="btn w" href="#contacto" data-plan="business" data-s="Desarrollo web">Elegir plan Business</a></div>
+  </article>
+  <article class="plan rv" style="--rd:0.2s">
+   <div class="pl-t"><div class="pl-hd"><h3>Plan Premium</h3></div><p class="pl-ds">Una solución a medida para negocios que necesitan más funciones.</p></div>
+   <div class="pl-price"><p class="pl-amt"><span class="pl-from">Desde</span> <b>$650.000</b> <span class="pl-cur">ARS</span></p><p class="pl-pn">El valor final depende de las funcionalidades y del alcance del proyecto</p></div>
+   <ul class="pl-ul"><li>Hasta 10 secciones o páginas.</li><li>Catálogo dinámico.</li><li>Integraciones y automatizaciones según el proyecto.</li></ul>
+   <div class="pl-more">
+    <button class="pl-tg" type="button" id="tg-premium" aria-expanded="false" aria-controls="dt-premium"><span>Ver detalles</span></button>
+    <div class="pl-x" id="dt-premium" role="region" aria-labelledby="tg-premium"><div class="pl-xc"><div class="pl-xb">
+     <div class="pl-xs"><h4>Todo lo que incluye</h4><ul class="pl-ul"><li>Desarrollo web personalizado</li><li>Hasta 10 secciones o páginas</li><li>Diseño UX/UI avanzado</li><li>Catálogo dinámico</li><li>Formularios avanzados</li><li>Integraciones externas mediante APIs</li><li>Base de datos, según necesidades</li><li>Automatizaciones comerciales básicas</li><li>Integración con herramientas de gestión</li><li>Panel administrativo, según alcance</li><li>SEO técnico</li><li>Optimización de rendimiento</li><li>Adaptación a todos los dispositivos</li><li>Publicación y configuración inicial</li><li>Hasta 3 rondas de modificaciones</li></ul></div>
+     <div class="pl-xs"><h4>Para quién es</h4><p>Empresas consolidadas, comercios con operaciones complejas y negocios que buscan digitalizar procesos y automatizar tareas.</p></div>
+     <div class="pl-xs"><h4>Para quién no es</h4><p>Emprendimientos que únicamente necesitan una página informativa o una presentación sencilla.</p></div>
+     <div class="pl-xs"><h4>Límites del servicio</h4><ul class="pl-ul dot"><li>Hasta 10 secciones o páginas.</li><li>Hasta 3 rondas de modificaciones.</li></ul></div>
+     <div class="pl-xs"><h4>Sujeto a presupuesto</h4><ul class="pl-ul dot"><li>Base de datos, integraciones por APIs, automatizaciones, panel administrativo e integración con herramientas de gestión: se definen según las necesidades y el alcance técnico.</li><li>Modificaciones fuera del alcance contratado.</li></ul></div>
+    </div></div></div>
+   </div>
+   <div class="pl-cta"><a class="btn" href="#contacto" data-plan="premium" data-s="Desarrollo web">Consultar plan Premium</a></div>
+  </article>
+ </div>
+ <div class="fq cmpacc rv"><div class="fq-i">
+  <h3><button class="fq-q" type="button" id="cmpq" aria-expanded="false" aria-controls="cmpa"><span>Comparar planes</span><i aria-hidden="true"></i></button></h3>
+  <div class="fq-a" id="cmpa" role="region" aria-labelledby="cmpq"><div class="fq-c"><div class="fq-b"><div class="cmpw">
+   <table class="cmp" role="table" aria-labelledby="cmpq">
+    <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader"><span class="vh">Prestación</span></th><th scope="col" role="columnheader">Basic</th><th scope="col" role="columnheader" class="f">Business</th><th scope="col" role="columnheader">Premium</th></tr></thead>
+    <tbody role="rowgroup">
+   <tr role="row"><th scope="row" role="rowheader">Precio</th><td role="cell" data-l="Basic"><span class="v">$150.000 ARS</span></td><td role="cell" class="f" data-l="Business"><span class="v">$280.000 ARS</span></td><td role="cell" data-l="Premium"><span class="v">Desde $650.000 ARS</span></td></tr>
+   <tr role="row"><th scope="row" role="rowheader">Secciones</th><td role="cell" data-l="Basic"><span class="v">Hasta 4</span></td><td role="cell" class="f" data-l="Business"><span class="v">Hasta 6</span></td><td role="cell" data-l="Premium"><span class="v">Hasta 10</span></td></tr>
+   <tr role="row"><th scope="row" role="rowheader">Catálogo</th><td role="cell" data-l="Basic"><span class="vh">No incluido</span><span class="no" aria-hidden="true">—</span></td><td role="cell" class="f" data-l="Business"><span class="vh">Incluido</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><em>Interactivo</em></td><td role="cell" data-l="Premium"><span class="vh">Incluido</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><em>Dinámico</em></td></tr>
+   <tr role="row"><th scope="row" role="rowheader">WhatsApp</th><td role="cell" data-l="Basic"><span class="vh">Incluido</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td><td role="cell" class="f" data-l="Business"><span class="vh">Incluido</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td><td role="cell" data-l="Premium"><span class="vh">Incluido</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td></tr>
+   <tr role="row"><th scope="row" role="rowheader">Google Maps</th><td role="cell" data-l="Basic"><span class="vh">Solo </span><em style="margin:0">Ubicación</em></td><td role="cell" class="f" data-l="Business"><span class="vh">Incluido</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td><td role="cell" data-l="Premium"><span class="vh">Incluido</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><em>Vía APIs</em></td></tr>
+   <tr role="row"><th scope="row" role="rowheader">Formularios</th><td role="cell" data-l="Basic"><span class="vh">No incluido</span><span class="no" aria-hidden="true">—</span></td><td role="cell" class="f" data-l="Business"><span class="vh">Incluido</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><em>Personalizados</em></td><td role="cell" data-l="Premium"><span class="vh">Incluido</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><em>Avanzados</em></td></tr>
+   <tr role="row"><th scope="row" role="rowheader">SEO</th><td role="cell" data-l="Basic"><span class="vh">Incluido</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><em>Inicial</em></td><td role="cell" class="f" data-l="Business"><span class="vh">Incluido</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><em>Inicial</em></td><td role="cell" data-l="Premium"><span class="vh">Incluido</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><em>Técnico</em></td></tr>
+   <tr role="row"><th scope="row" role="rowheader">Automatizaciones</th><td role="cell" data-l="Basic"><span class="vh">No incluido</span><span class="no" aria-hidden="true">—</span></td><td role="cell" class="f" data-l="Business"><span class="vh">No incluido</span><span class="no" aria-hidden="true">—</span></td><td role="cell" data-l="Premium"><span class="vh">Incluido</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><em>Básicas</em></td></tr>
+   <tr role="row"><th scope="row" role="rowheader">Base de datos</th><td role="cell" data-l="Basic"><span class="vh">No incluido</span><span class="no" aria-hidden="true">—</span></td><td role="cell" class="f" data-l="Business"><span class="vh">No incluido</span><span class="no" aria-hidden="true">—</span></td><td role="cell" data-l="Premium"><span class="vh">Incluido</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><em>Según necesidades</em></td></tr>
+   <tr role="row"><th scope="row" role="rowheader">Panel administrativo</th><td role="cell" data-l="Basic"><span class="vh">No incluido</span><span class="no" aria-hidden="true">—</span></td><td role="cell" class="f" data-l="Business"><span class="vh">No incluido</span><span class="no" aria-hidden="true">—</span></td><td role="cell" data-l="Premium"><span class="vh">Incluido</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><em>Según alcance</em></td></tr>
+   </tbody>
+   </table>
+  </div></div></div></div>
+ </div></div>
+ <p class="pl-note rv">Los precios corresponden al desarrollo inicial. Dominio, hosting, licencias, servicios externos y mantenimiento mensual pueden presupuestarse por separado. Las funcionalidades avanzadas están sujetas al alcance técnico del proyecto.</p>
+ <p class="pend" id="pl-pend" hidden>Pendiente de configuración: mientras no se defina WHATSAPP en el script, los botones de los planes llevan al formulario de contacto con el mensaje del plan ya escrito.</p>
+</div></section>
+
+<!-- PREGUNTAS FRECUENTES -->
+<section id="faq"><div class="wrap">
+ <div class="head rv"><h2>Preguntas frecuentes</h2><p>Lo que más nos consultan antes de empezar un proyecto.</p></div>
+ <div class="fq rv">
+  <div class="fq-i"><h3><button class="fq-q" type="button" id="q1" aria-expanded="false" aria-controls="a1"><span>¿Tengo que pagar todos los meses?</span><i aria-hidden="true"></i></button></h3><div class="fq-a" id="a1" role="region" aria-labelledby="q1"><div class="fq-c"><div class="fq-b"><p>El desarrollo se abona una sola vez. Dominio, hosting y servicios externos pueden tener costos adicionales.</p></div></div></div></div>
+  <div class="fq-i"><h3><button class="fq-q" type="button" id="q2" aria-expanded="false" aria-controls="a2"><span>¿La página funciona en celulares?</span><i aria-hidden="true"></i></button></h3><div class="fq-a" id="a2" role="region" aria-labelledby="q2"><div class="fq-c"><div class="fq-b"><p>Sí. Todos nuestros desarrollos son adaptables a celulares, tablets y computadoras.</p></div></div></div></div>
+  <div class="fq-i"><h3><button class="fq-q" type="button" id="q3" aria-expanded="false" aria-controls="a3"><span>¿Cuánto demora el desarrollo?</span><i aria-hidden="true"></i></button></h3><div class="fq-a" id="a3" role="region" aria-labelledby="q3"><div class="fq-c"><div class="fq-b"><ul><li><b>Basic:</b> 3 a 5 días hábiles.</li><li><b>Business:</b> 5 a 10 días hábiles.</li><li><b>Premium:</b> 10 a 20 días hábiles.</li></ul><p>Los plazos dependen de la complejidad y de la entrega de materiales.</p></div></div></div></div>
+  <div class="fq-i"><h3><button class="fq-q" type="button" id="q4" aria-expanded="false" aria-controls="a4"><span>¿Necesito tener un dominio?</span><i aria-hidden="true"></i></button></h3><div class="fq-a" id="a4" role="region" aria-labelledby="q4"><div class="fq-c"><div class="fq-b"><p>No es obligatorio tenerlo inicialmente. Podemos asesorarte con la compra y configuración de uno propio.</p></div></div></div></div>
+  <div class="fq-i"><h3><button class="fq-q" type="button" id="q5" aria-expanded="false" aria-controls="a5"><span>¿Puedo modificar la página después de entregada?</span><i aria-hidden="true"></i></button></h3><div class="fq-a" id="a5" role="region" aria-labelledby="q5"><div class="fq-c"><div class="fq-b"><p>Sí. Las modificaciones fuera del alcance contratado se presupuestan por separado.</p></div></div></div></div>
+  <div class="fq-i"><h3><button class="fq-q" type="button" id="q6" aria-expanded="false" aria-controls="a6"><span>¿Ustedes publican la página?</span><i aria-hidden="true"></i></button></h3><div class="fq-a" id="a6" role="region" aria-labelledby="q6"><div class="fq-c"><div class="fq-b"><p>Sí. La publicación y configuración inicial están incluidas.</p></div></div></div></div>
+  <div class="fq-i"><h3><button class="fq-q" type="button" id="q7" aria-expanded="false" aria-controls="a7"><span>¿Puedo agregar más secciones?</span><i aria-hidden="true"></i></button></h3><div class="fq-a" id="a7" role="region" aria-labelledby="q7"><div class="fq-c"><div class="fq-b"><p>Sí. Se pueden incorporar nuevas funcionalidades mediante un presupuesto adicional.</p></div></div></div></div>
+  <div class="fq-i"><h3><button class="fq-q" type="button" id="q8" aria-expanded="false" aria-controls="a8"><span>¿Incluye WhatsApp?</span><i aria-hidden="true"></i></button></h3><div class="fq-a" id="a8" role="region" aria-labelledby="q8"><div class="fq-c"><div class="fq-b"><p>Sí. Todos los planes incluyen acceso directo a WhatsApp.</p></div></div></div></div>
+  <div class="fq-i"><h3><button class="fq-q" type="button" id="q9" aria-expanded="false" aria-controls="a9"><span>¿Incluye mantenimiento?</span><i aria-hidden="true"></i></button></h3><div class="fq-a" id="a9" role="region" aria-labelledby="q9"><div class="fq-c"><div class="fq-b"><p>El mantenimiento mensual no está incluido. Se puede contratar como servicio adicional.</p></div></div></div></div>
+  <div class="fq-i"><h3><button class="fq-q" type="button" id="q10" aria-expanded="false" aria-controls="a10"><span>¿Cómo comienzo mi proyecto?</span><i aria-hidden="true"></i></button></h3><div class="fq-a" id="a10" role="region" aria-labelledby="q10"><div class="fq-c"><div class="fq-b"><p>Nos contactás, analizamos las necesidades de tu negocio, seleccionamos el plan y comenzamos el desarrollo.</p></div></div></div></div>
+ </div>
+</div></section>
+
+<!-- AUTOMATIZACIÓN EMPRESARIAL -->
+<section id="automatizacion"><div class="wrap">
+ <div class="head rv"><h2>Automatizá tu negocio con BANDES</h2><p>Centralizá consultas, pedidos y tareas repetitivas. Nuestra aplicación conecta tus canales de atención con tus procesos para que tu equipo dedique menos tiempo a cargar datos y más a atender clientes.</p></div>
+ <div class="au-card rv" id="au-card">
+  <h3 class="au-title">Aplicación de automatización empresarial</h3>
+  <ul class="au-bn"><li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h14a1 1 0 011 1v10a1 1 0 01-1 1H10l-5 4v-4a1 1 0 01-1-1V5a1 1 0 011-1z"/></svg></span><span>Atención y consultas por WhatsApp.</span></li><li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M9 9h6M9 13h6M9 17h3"/></svg></span><span>Registro y seguimiento de pedidos.</span></li><li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2.5L5.5 13H11l-1 8.5L18.5 11H13z"/></svg></span><span>Automatizaciones adaptadas al negocio.</span></li></ul>
+  <div class="au-trial" id="au-trial">
+   <div class="au-tx"><p class="au-tk">7 DÍAS DE PRUEBA GRATUITA</p><p class="au-ts">Conocé el potencial de la automatización empresarial antes de contratar tu plan.</p><p class="au-tn">Se solicita por WhatsApp. Sin datos de pago ni suscripción automática.</p></div>
+   <a class="btn w" href="#contacto" data-au="trial" data-s="Automatización empresarial">Comenzar prueba gratuita</a>
+  </div>
+  <div class="au-plans">
+   <article class="au-pl" aria-labelledby="au-hm">
+    <h4 id="au-hm">Plan mensual</h4>
+    <p class="au-pp"><b id="au-m-amt">USD 200</b> <span id="au-m-unit">/ mes</span></p>
+    <ul class="pl-ul" id="au-m-list"><li>Acceso a la aplicación</li><li>Automatizaciones empresariales</li><li>Gestión de consultas y pedidos</li><li>Seguimiento de operaciones</li><li>Soporte según las condiciones del servicio</li></ul>
+    <a class="btn" id="au-m-cta" href="#contacto" data-au="mensual" data-s="Automatización empresarial">Contratar plan mensual</a>
+   </article>
+   <article class="au-pl au-pa" aria-labelledby="au-ha">
+    <span class="au-badge" id="au-badge">MEJOR PRECIO</span>
+    <h4 id="au-ha">Plan anual</h4>
+    <p class="au-pp"><b id="au-a-amt">USD 180</b> <span id="au-a-unit">/ mes</span></p>
+    <p class="au-py" id="au-a-year">USD 2.160 por año</p>
+    <p class="au-sv" id="au-save">Ahorrás USD 240 al año.</p>
+    <p class="au-pn" id="au-a-pay">Se abona completo por adelantado, no en cuotas.</p>
+    <ul class="pl-ul" id="au-a-list"><li>10% de descuento respecto al pago mensual.</li><li>Acceso durante 12 meses.</li><li>Automatizaciones empresariales</li><li>Gestión de consultas y pedidos</li><li>Seguimiento de operaciones</li><li>Soporte según las condiciones del servicio</li></ul>
+    <a class="btn w" id="au-a-cta" href="#contacto" data-au="anual" data-s="Automatización empresarial">Contratar plan anual</a>
+   </article>
+  </div>
+  <p class="au-note" id="au-impl">Implementación inicial: se presupuesta por separado.</p>
+  <div class="au-more">
+   <button class="au-tg" type="button" id="au-tg" aria-expanded="false" aria-controls="au-x"><span>Ver funcionalidades</span></button>
+   <div class="au-x" id="au-x" role="region" aria-labelledby="au-tg"><div class="au-xc"><div class="au-xb">
+    <div class="au-xs"><h4>Atención y pedidos</h4><ul class="pl-ul"><li data-fn="recepcion">Recepción de consultas y pedidos por WhatsApp.</li><li data-fn="validacion">Interpretación del pedido y validación de productos, cantidades y precios contra el listado del negocio.</li><li data-fn="confirmacion">Solicitud de confirmación al cliente antes de registrar el pedido.</li><li data-fn="datos">Registro de nombre, contacto, dirección, productos, total y medio de pago.</li><li data-fn="seguimiento">Seguimiento del estado del pedido y del pago. No se marca un pago como recibido sin confirmación.</li></ul></div>
+    <div class="au-xs"><h4>Gestión interna</h4><ul class="pl-ul"><li data-fn="envio">Envío de pedidos confirmados al equipo o a cocina, según el negocio.</li><li data-fn="registro">Registro inicial en Google Sheets o base de datos cuando el proyecto lo requiera.</li><li data-fn="integracion">Integración con herramientas existentes y automatizaciones específicas según el alcance contratado.</li></ul></div>
+    <div class="au-xs"><h4>Para quién es</h4><p>Restaurantes, comercios, distribuidoras y negocios que reciben pedidos o consultas y hoy los registran manualmente.</p></div>
+    <div class="au-xs"><h4>Para quién no es</h4><p>Negocios que no necesitan automatizar procesos o que requieren un sistema de gestión integral no incluido en el servicio.</p></div>
+   </div></div></div>
+  </div>
+ </div>
+ <p class="pend" id="au-pend" hidden>Pendiente de configuración: mientras no se defina WHATSAPP en el script, los botones de contratación y de prueba gratuita llevan al formulario de contacto con el mensaje ya escrito.</p>
+ <h3 class="au-fh">Preguntas frecuentes</h3>
+ <div class="fq rv">
+  <div class="fq-i"><h3><button class="fq-q" type="button" id="aq1" aria-expanded="false" aria-controls="aa1"><span>¿Necesito cambiar mi sistema actual?</span><i aria-hidden="true"></i></button></h3><div class="fq-a" id="aa1" role="region" aria-labelledby="aq1"><div class="fq-c"><div class="fq-b"><p>Evaluamos las herramientas que ya usás y qué se puede integrar.</p></div></div></div></div>
+  <div class="fq-i"><h3><button class="fq-q" type="button" id="aq2" aria-expanded="false" aria-controls="aa2"><span>¿La aplicación responde sola?</span><i aria-hidden="true"></i></button></h3><div class="fq-a" id="aa2" role="region" aria-labelledby="aq2"><div class="fq-c"><div class="fq-b"><p>Puede atender consultas dentro del flujo configurado y derivar al equipo los casos que requieran intervención humana.</p></div></div></div></div>
+  <div class="fq-i"><h3><button class="fq-q" type="button" id="aq3" aria-expanded="false" aria-controls="aa3"><span>¿Cómo se confirma un pago?</span><i aria-hidden="true"></i></button></h3><div class="fq-a" id="aa3" role="region" aria-labelledby="aq3"><div class="fq-c"><div class="fq-b"><p>Depende del medio de pago y de las integraciones contratadas. Un pedido no se considera pagado solo porque el cliente lo indique.</p></div></div></div></div>
+  <div class="fq-i"><h3><button class="fq-q" type="button" id="aq4" aria-expanded="false" aria-controls="aa4"><span>¿Puedo agregar automatizaciones?</span><i aria-hidden="true"></i></button></h3><div class="fq-a" id="aa4" role="region" aria-labelledby="aq4"><div class="fq-c"><div class="fq-b"><p>Sí, se evalúan y presupuestan según el alcance.</p></div></div></div></div>
+  <div class="fq-i"><h3><button class="fq-q" type="button" id="aq5" aria-expanded="false" aria-controls="aa5"><span>¿Qué incluye la mensualidad?</span><i aria-hidden="true"></i></button></h3><div class="fq-a" id="aa5" role="region" aria-labelledby="aq5"><div class="fq-c"><div class="fq-b"><div id="au-incl"><p>La mensualidad incluye:</p><ul><li>Acceso a la aplicación</li><li>Automatizaciones empresariales</li><li>Gestión de consultas y pedidos</li><li>Seguimiento de operaciones</li><li>Soporte según las condiciones del servicio</li></ul></div></div></div></div></div>
+  <div class="fq-i"><h3><button class="fq-q" type="button" id="aq6" aria-expanded="false" aria-controls="aa6"><span>¿Cuánto tarda la implementación?</span><i aria-hidden="true"></i></button></h3><div class="fq-a" id="aa6" role="region" aria-labelledby="aq6"><div class="fq-c"><div class="fq-b"><p>Se confirma después de revisar los procesos y las integraciones necesarias.</p></div></div></div></div>
+ </div>
+</div></section>
+
+<!-- PROYECTOS -->
+<section id="proyectos" class="band"><div class="wrap">
+ <div class="head rv"><h2>Lo que podemos construir.</h2><p>Todavía no publicamos trabajos de clientes. Estas son demostraciones conceptuales, identificadas como ejemplos.</p></div>
+ <div class="pf">
+  <article class="pj a rv"><div class="in"><small>Páginas web · Ejemplo conceptual</small><h3>Sitio corporativo</h3><p>Web institucional rápida, con formulario y WhatsApp.</p></div><div class="viz" aria-hidden="true"><div class="bar t"></div><div class="bar" style="width:75%"></div><div class="bar" style="width:45%"></div><div class="bar b"></div></div><button class="btn sm" data-p="0">Ver el ejemplo</button></article>
+  <article class="pj b rv"><div class="in"><small>Restaurantes · Ejemplo conceptual</small><h3>Tablero de pedidos</h3><p>Pedidos por estado, de WhatsApp a cocina.</p></div><button class="btn sm" data-p="1">Ver el ejemplo</button></article>
+  <article class="pj c rv"><div class="in"><small>Aplicaciones · Ejemplo conceptual</small><h3>Caja y stock</h3><p>Productos, precios y ventas del día.</p></div><button class="btn sm" data-p="2">Ver el ejemplo</button></article>
+  <article class="pj d rv"><div class="in"><small>Automatizaciones · Ejemplo conceptual</small><h3>Consulta a seguimiento</h3><p>Cada contacto queda registrado y avisado.</p></div><button class="btn sm" data-p="3">Ver el ejemplo</button></article>
+  <article class="pj e rv"><div class="in"><small>Agentes de IA · Ejemplo conceptual</small><h3>Asistente de atención</h3><p>Responde, toma datos y deriva a una persona.</p></div><button class="btn sm" data-p="4">Ver el ejemplo</button></article>
+ </div>
+</div></section>
+
+<!-- SOLUCIONES POR NEGOCIO -->
+<section id="soluciones"><div class="wrap">
+ <div class="head rv"><h2>Soluciones según tu negocio.</h2></div>
+ <div class="sec rv">
+  <div><h3>Restaurantes</h3><ul><li>Gestión de pedidos</li><li>Automatización de atención</li><li>Sistemas de administración</li><li>Integración con WhatsApp</li></ul><a class="btn sm" href="#contacto" data-s="Aplicaciones y sistemas">Consultar</a></div>
+  <div><h3>Kioscos y comercios</h3><ul><li>Sistemas de ventas</li><li>Gestión de productos</li><li>Automatización de consultas</li><li>Administración de pedidos</li></ul><a class="btn sm" href="#contacto" data-s="Aplicaciones y sistemas">Consultar</a></div>
+  <div><h3>Empresas</h3><ul><li>Desarrollo web corporativo</li><li>Automatización administrativa</li><li>Gestión de clientes</li><li>Agentes de IA</li></ul><a class="btn sm" href="#contacto" data-s="Desarrollo web">Consultar</a></div>
+ </div>
+</div></section>
+
+<!-- PROCESO -->
+<section class="band"><div class="wrap">
+ <div class="head rv"><h2>Cómo trabajamos.</h2></div>
+ <div class="pr rv" id="pr">
+  <div class="st"><h3>Análisis</h3><span>Entendemos tu negocio y sus necesidades.</span></div>
+  <div class="st"><h3>Planificación</h3><span>Definimos la solución y sus funciones.</span></div>
+  <div class="st"><h3>Desarrollo</h3><span>Diseñamos y construimos el sistema.</span></div>
+  <div class="st"><h3>Implementación</h3><span>Lo ponemos en marcha y te acompañamos.</span></div>
+ </div>
+</div></section>
+
+<!-- CONTACTO -->
+<section id="contacto"><div class="wrap ct">
+ <div class="info rv"><h2>Let's build something great.</h2>
+  <p style="font-size:1.1rem;max-width:42ch">Contanos qué necesita tu negocio. Diseñaremos una solución tecnológica adaptada a tus objetivos.</p>
+  <div class="row"><a class="btn w" id="wa" href="#contacto">Escribir por WhatsApp</a></div>
+  <p>Correo: <a id="mail" href="#contacto" style="color:var(--tx)">pendiente de configurar</a></p>
+  <p class="pend" id="pend" hidden>Pendiente de configuración: definí WHATSAPP y EMAIL en el script.</p></div>
+ <form id="f" class="rv" novalidate>
+  <div class="r2"><div class="fld"><label for="f-n">Nombre</label><input id="f-n" name="n" autocomplete="name" aria-describedby="x-n" required><small class="er" id="x-n"></small></div><div class="fld"><label for="f-e">Empresa o emprendimiento</label><input id="f-e" name="e" autocomplete="organization" aria-describedby="x-e" required><small class="er" id="x-e"></small></div></div>
+  <label>Servicio de interés<select name="s"><option>Desarrollo web</option><option>Automatización empresarial</option><option>Aplicaciones y sistemas</option><option>Agentes de IA</option><option>Proyecto personalizado</option></select></label>
+  <div class="fld"><label for="f-m">Descripción del proyecto</label><textarea id="f-m" name="m" maxlength="800" aria-describedby="x-m c-m" placeholder="¿Qué querés lograr? Por ejemplo: recibir pedidos por WhatsApp y verlos en un panel." required></textarea><small class="er" id="x-m"></small><small class="cnt" id="c-m">0 / 800</small></div>
+  <fieldset><legend>Medio de contacto preferido</legend><div class="seg"><label><input type="radio" name="c" value="WhatsApp" checked><span>WhatsApp</span></label><label><input type="radio" name="c" value="Correo"><span>Correo</span></label><label><input type="radio" name="c" value="Llamada"><span>Llamada</span></label></div></fieldset>
+  <div class="fld"><label for="f-d" id="l-d">Número de WhatsApp</label><input id="f-d" name="d" type="tel" inputmode="tel" autocomplete="tel" placeholder="+54 9 11 1234 5678" aria-describedby="x-d" required><small class="er" id="x-d"></small></div>
+  <button class="btn w" type="submit">Revisar mensaje</button><div id="st" role="alert"></div>
+  <div id="rev"><h3 id="rh" tabindex="-1">Revisá tu consulta</h3><dl class="sum" id="sum"></dl><p class="note" id="nt"></p><div class="row"><a class="btn w" id="go" href="#contacto" target="_blank" rel="noopener">Abrir WhatsApp con el mensaje</a><button class="btn" type="button" id="cp">Copiar mensaje</button><button class="btn" type="button" id="ed">Editar datos</button></div><div id="cf" class="ok" role="status" aria-live="polite"></div></div>
+ </form>
+</div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 BANDES</span><span>Desarrollo web, automatización e IA</span></div></footer>
+<!-- BOTÓN GLOBAL DE WHATSAPP -->
+<a class="wa-fab" id="wa-fab" href="#contacto" aria-label="Consultar por WhatsApp"><span class="wi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span><span class="wl">Consultar por WhatsApp</span></a>
+
+
+<dialog id="dlg"><small id="dc" style="color:var(--mu)"></small><h3 id="dt"></h3><p id="dp"></p><p id="df"></p><div class="row" style="margin-top:18px"><a class="btn w sm" href="#contacto" id="dgo">Pedir algo similar</a><button class="btn sm" id="dx">Cerrar</button></div></dialog>
+
+<script>
+/* ===== Configuración pendiente ===== */
+var WHATSAPP="";/* ej: 5491112345678 */ var EMAIL="";/* ej: hola@bandes.com */
+/* ===== Automatización empresarial: configuración comercial (editar solo aquí) =====
+   moneda:         texto que antecede a los importes (ej.: "USD").
+   mensual:        precio del plan mensual, por mes.
+   anual:          precio total del año, pago completo por adelantado (NO son cuotas). El plan anual se muestra como anual ÷ 12 por mes.
+                   El ahorro, el % de descuento y la etiqueta MEJOR PRECIO se calculan solos y solo aparecen si «anual» es menor que 12 × «mensual».
+                   Con null se muestra «Consultar precio».
+   pruebaDias:     días de prueba gratuita (0 o null oculta la promoción). La prueba se solicita por WhatsApp: no hay registro ni cobro automático.
+   implementacion: costo de puesta en marcha, separado de la suscripción. "" oculta la línea.
+   incluye:        servicios comunes a ambos planes (el mensual agrega «Acceso a la aplicación» y el anual «Acceso durante 12 meses»). También alimenta la pregunta frecuente de la mensualidad.
+   funciones:      estado de cada función del desplegable. Ids: recepcion, validacion, confirmacion, datos, seguimiento, envio, registro, integracion.
+                   "disponible" (por defecto) · "implementacion" (muestra «Disponible según implementación») · "oculta" (no se muestra). */
+var AUTOMATIZACION={moneda:"USD",mensual:200,anual:2160,pruebaDias:7,implementacion:"se presupuesta por separado",incluye:["Automatizaciones empresariales","Gestión de consultas y pedidos","Seguimiento de operaciones","Soporte según las condiciones del servicio"],funciones:{envio:"implementacion",registro:"implementacion",integracion:"implementacion"}};
+var $=function(s){return document.querySelector(s)},$$=function(s){return document.querySelectorAll(s)};
+document.documentElement.classList.add("js");
+
+/* ===== Luz dinámica en botones ===== */
+if(matchMedia("(hover:hover) and (pointer:fine)").matches)(function(){var b,x,y,q=0;document.addEventListener("pointermove",function(e){var t=e.target.closest&&e.target.closest(".btn");if(!t)return;b=t;x=e.clientX;y=e.clientY;if(q)return;q=requestAnimationFrame(function(){q=0;var r=b.getBoundingClientRect();b.style.setProperty("--bx",(x-r.left)+"px");b.style.setProperty("--by",(y-r.top)+"px")})},{passive:true})})();
+
+/* ===== Fondo global: panal diagonal irregular en movimiento continuo (canvas fijo detrás de toda la página) =====
+   Tres capas de hexágonos (grandes, medianos y pequeños) con velocidades distintas. Cada celda se identifica por su índice en una retícula infinita,
+   por eso el movimiento nunca se reinicia ni salta. Fondo negro estático; solo se mueven y cambian de luz los trazos.
+   Rendimiento: las capas mediana y pequeña se dibujan con sprites precalculados (un drawImage por celda en lugar de un trazo vectorial),
+   las zonas de texto se miden una sola vez en coordenadas de documento (sin leer el DOM en cada scroll), el ritmo es constante (30 fps por tiempo absoluto)
+   y, si el dispositivo no da abasto, la calidad baja por niveles en vez de perder fluidez. */
+(function(){
+ var cv=$("#bandes-bg"),ctx=cv.getContext("2d"),rm=matchMedia("(prefers-reduced-motion:reduce)"),coarse=matchMedia("(hover:none),(pointer:coarse)").matches;
+ /* verdes dominantes (esmeralda, menta, turquesa, verde claro luminoso) con un celeste muy sutil */
+ var ST=[[16,214,128],[120,255,200],[30,215,190],[150,255,165],[30,215,190],[84,222,226],[16,214,128]];
+ var NC=40,SQ3=Math.sqrt(3),TXT=/^(H1|H2|H3|P)$/,LIVE="header,#soluciones .head,#faq .head",
+  SEL="h1,h2,h3,.hero p.l,.head p,.ct p,.btn,.mod,.pj,form,.sec>div,.st,footer .wrap,.bandes-logo,.plan,.pl-note,.fq-i,.au-card";
+ var W=0,H=0,Hc=0,dpr=1,lw0=0,lh0=0,sn=0,cs=0,cx0=0,cy0=0,sig=1,LY=[],SP=[];
+ var SR=new Float32Array(0),SN=0,LV=[],VR=new Float32Array(0),vn=0,rg=document.createRange();
+ var tier=0,made=0,spr=0,ivl=1000/30,last=0,bad=0,t0=performance.now(),raf=0,mt=0,rt;
+ function sm(f){return f*f*(3-2*f)}
+ function cl(v,a,b){return Math.min(Math.max(v,a),b)}
+ function col(p){p-=Math.floor(p);var n=ST.length-1,s=p*n,i=Math.floor(s),f=sm(s-i),a=ST[i],b=ST[Math.min(i+1,n)];return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f]}
+ function hs(i,j,s){var n=(Math.imul(((i%251)+251)%251,374761393)+Math.imul(((j%241)+241)%241,668265263)+Math.imul(s,1442695041))|0;n=Math.imul(n^(n>>>13),1274126177);n^=n>>>16;return(n>>>0)/4294967296}
+ function rgba(c,a){return"rgba("+(c[0]|0)+","+(c[1]|0)+","+(c[2]|0)+","+a.toFixed(3)+")"}
+ function hexp(g,x,y,r){g.beginPath();for(var i=0;i<6;i++){var a=Math.PI/180*(60*i-90),px=x+r*Math.cos(a),py=y+r*Math.sin(a);if(i)g.lineTo(px,py);else g.moveTo(px,py)}g.closePath()}
+ function build(){
+  dpr=Math.min(devicePixelRatio||1,tier>=1?1:2);W=innerWidth;H=innerHeight;lw0=W;lh0=H;
+  /* En móviles el canvas es algo más alto que la ventana: al ocultarse la barra del navegador no se estira ni se reconstruye */
+  Hc=coarse?Math.max(H,Math.min(screen.height||H,H+160)):H;
+  cv.width=Math.round(W*dpr);cv.height=Math.round(Hc*dpr);cv.style.width=W+"px";cv.style.height=Hc+"px";ctx.setTransform(dpr,0,0,dpr,0,0);
+  var A=cl(Math.atan2(H,W),28*Math.PI/180,60*Math.PI/180);sn=Math.sin(A);cs=Math.cos(A);cx0=W/2;cy0=H/2;sig=Math.sqrt(W*W+H*H)*.32;
+  var r=cl(W/34,24,46);
+  /* r: radio · v: velocidad px/s · k: celdas presentes · a: opacidad · d: probabilidad de doble contorno · n: nodos luminosos · sp: dibujar con sprites */
+  LY=[{r:r*2.7,v:11,k:.62,a:.2,w:1,d:0,n:.04,s:1,c:0,sp:0},{r:r,v:21,k:.74,a:.55,w:1.2,d:.3,n:.1,s:2,c:0,sp:1},{r:r*.52,v:33,k:.7,a:.5,w:.9,d:0,n:.05,s:3,c:1,sp:1}];
+  if(r!==spr){SP=[[],[],[]];spr=r}/* los sprites se conservan al cambiar de resolución (cada uno recuerda su tamaño en px CSS) */
+ }
+ /* Zonas de texto: se miden una vez en coordenadas de documento y cada cuadro solo se les resta el scroll (sin layout).
+    Los elementos fijos o pegajosos (header, títulos sticky) se leen en vivo porque no se mueven con el documento. */
+ function box(e){if(TXT.test(e.tagName)){rg.selectNodeContents(e);return rg.getBoundingClientRect()}return e.getBoundingClientRect()}
+ function measure(){
+  var els=document.querySelectorAll(SEL),sx=scrollX,sy=scrollY,tmp=[],i,e,b;LV=[];
+  for(i=0;i<els.length;i++){e=els[i];if(e.closest(LIVE)){LV.push(e);continue}b=box(e);if(b.width)tmp.push(b.left+sx,b.top+sy,b.right+sx,b.bottom+sy)}
+  SR=new Float32Array(tmp);SN=tmp.length/4;VR=new Float32Array((SN+LV.length)*4);
+ }
+ function collect(){
+  var sx=scrollX,sy=scrollY,n=0,i,k,t,b,x;
+  for(i=0;i<SN;i++){k=i*4;t=SR[k+1]-sy;b=SR[k+3]-sy;if(b>-90&&t<Hc+90){VR[n++]=SR[k]-sx;VR[n++]=t;VR[n++]=SR[k+2]-sx;VR[n++]=b}}
+  for(i=0;i<LV.length;i++){x=box(LV[i]);if(x.width&&x.bottom>-90&&x.top<Hc+90){VR[n++]=x.left;VR[n++]=x.top;VR[n++]=x.right;VR[n++]=x.bottom}}
+  vn=n;
+ }
+ function dim(x,y){var f=1;for(var k=0;k<vn;k+=4){var dx=Math.max(VR[k]-x,0,x-VR[k+2]);if(dx>90)continue;var dy=Math.max(VR[k+1]-y,0,y-VR[k+3]);if(dy>90)continue;var v=.2+.8*Math.min(Math.sqrt(dx*dx+dy*dy)/90,1);if(v<f)f=v}return f}
+ /* Sprite de un hexágono (contorno, y contorno doble opcional) en un color de la paleta; la opacidad se aplica al dibujarlo */
+ function sprite(L,vi,ci){
+  var key=vi*NC+ci,s=SP[L][key];if(s)return s;
+  /* Presupuesto: como máximo 14 sprites nuevos por cuadro (evita un tirón al arrancar); mientras tanto se usa el color vecino ya creado */
+  if(made>=14){for(var d=1;d<=8;d++){s=SP[L][vi*NC+(ci+d)%NC]||SP[L][vi*NC+(ci-d+NC)%NC];if(s)return s}return null}
+  made++;
+  var y=LY[L],r=y.r*((vi&1)?.8:1),pad=Math.ceil(y.w)+2,pw=Math.ceil((SQ3*r+2*pad)*dpr),ph=Math.ceil((2*r+2*pad)*dpr),c=document.createElement("canvas"),g=c.getContext("2d"),k2=col(ci/NC),cc="rgba("+(k2[0]|0)+","+(k2[1]|0)+","+(k2[2]|0)+",";
+  c.width=pw;c.height=ph;g.setTransform(dpr,0,0,dpr,pw/2,ph/2);g.lineWidth=y.w;g.strokeStyle=cc+"1)";hexp(g,0,0,r);g.stroke();
+  if(vi&2){g.strokeStyle=cc+".5)";hexp(g,0,0,r*.84);g.stroke()}
+  return(SP[L][key]={c:c,w:pw/dpr,h:ph/dpr});
+ }
+ function draw(now){
+  var still=rm.matches,t=still?0:(now-t0)/1000,pc=t/24,L,y,dx,dy,sh,shx,shy,m,j0,j1,j,par,wy,i0,i1,i,u,wx,dist,env,q,p,lum,a0,a,f,ci,sc,vi,s,c,ang,nx,ny;
+  made=0;collect();ctx.clearRect(0,0,W,Hc);
+  for(L=0;L<LY.length;L++){
+   if(tier>=3&&L===2)continue;
+   y=LY[L];dx=SQ3*y.r;dy=1.5*y.r;sh=still?0:y.v*t;shx=-cs*sh;shy=sn*sh;m=y.r*2;
+   j0=Math.floor((-m-shy)/dy);j1=Math.ceil((Hc+m-shy)/dy);
+   for(j=j0;j<=j1;j++){par=((j%2)+2)%2;wy=j*dy+shy;i0=Math.floor((-m-shx)/dx)-1;i1=Math.ceil((W+m-shx)/dx);
+    for(i=i0;i<=i1;i++){
+     u=hs(i,j,y.s);if(u>y.k)continue;
+     if(y.c&&hs(i>>2,j>>2,9)>.55)continue;/* capa pequeña: agrupada en zonas */
+     wx=(i+.5*par)*dx+shx;dist=(wx-cx0)*sn+(wy-cy0)*cs;env=.3+.7*Math.exp(-(dist*dist)/(sig*sig));
+     q=hs(i,j,y.s+10);p=hs(i,j,y.s+20);lum=.72+.28*Math.sin(t*.9+q*6.283);
+     a0=y.a*env*(.55+.45*p)*lum;if(a0<.015)continue;/* descarte barato antes de medir la atenuación por texto */
+     a=a0*dim(wx,wy);if(a<.015)continue;
+     f=pc+q*.7+wx/W*.15;f-=Math.floor(f);sc=p>.8?.8:1;
+     if(y.sp){ci=Math.round(f*NC)%NC;vi=(sc<1?1:0)|(q<y.d?2:0);s=sprite(L,vi,ci);if(s){ctx.globalAlpha=Math.min(a,.9);ctx.drawImage(s.c,wx-s.w/2,wy-s.h/2,s.w,s.h)}}
+     else{c=col(f);ctx.globalAlpha=1;hexp(ctx,wx,wy,y.r*sc);ctx.lineWidth=y.w;ctx.strokeStyle=rgba(c,Math.min(a,.9));ctx.stroke();
+      if(q<y.d){hexp(ctx,wx,wy,y.r*sc*.84);ctx.strokeStyle=rgba(c,a*.5);ctx.stroke()}}
+     if(q>1-y.n){c=col(f);ctx.globalAlpha=1;ang=Math.PI/180*(60*Math.floor(p*6)-90);nx=wx+y.r*sc*Math.cos(ang);ny=wy+y.r*sc*Math.sin(ang);
+      ctx.fillStyle=rgba(c,Math.min(a*1.6,.95));ctx.beginPath();ctx.arc(nx,ny,2,0,6.283);ctx.fill();
+      ctx.fillStyle=rgba(c,a*.28);ctx.beginPath();ctx.arc(nx,ny,6,0,6.283);ctx.fill()}
+    }}
+  }
+  ctx.globalAlpha=1;
+ }
+ /* Un único bucle rAF. Ritmo constante: se dibuja cada ~33 ms y la posición sale del tiempo absoluto (no se acumula por cuadro). */
+ function loop(now){
+  raf=0;
+  if(rm.matches){draw(now);return}/* movimiento reducido: un solo dibujo estático por cambio de scroll o tamaño */
+  raf=requestAnimationFrame(loop);
+  if(now-last<ivl-6)return;
+  var dt=now-last;
+  if(last&&dt<1000){if(dt>ivl*1.45)bad++;else if(bad>0)bad--;if(bad>40&&now-t0>4000)degrade()}
+  last=now;draw(now);
+ }
+ function kick(){if(!raf)raf=requestAnimationFrame(loop)}
+ /* Si el dispositivo no sostiene el ritmo, baja la calidad por niveles (sin tocar la composición): 1) resolución 1x · 2) 24 fps · 3) 20 fps y sin la capa más fina */
+ function degrade(){bad=0;if(tier>=3)return;tier++;if(tier===1&&dpr<=1)tier=2;if(tier===1)build();if(tier===2)ivl=1000/24;if(tier===3)ivl=1000/20;cv.dataset.tier=tier}
+ function inval(){if(mt)return;mt=setTimeout(function(){mt=0;measure();kick()},100)}
+ build();measure();kick();
+ addEventListener("load",inval);
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(inval);
+ if(window.ResizeObserver)new ResizeObserver(inval).observe(document.body);/* cambios de alto: acordeones, desplegables, formulario */
+ document.addEventListener("transitionend",function(e){var n=e.target;if(e.propertyName==="transform"&&n.classList&&n.classList.contains("rv"))inval()});
+ addEventListener("scroll",function(){if(rm.matches)kick()},{passive:true});
+ if(rm.addEventListener)rm.addEventListener("change",kick);
+ addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(function(){if(innerWidth!==lw0||innerHeight>Hc||Math.abs(innerHeight-lh0)>150)build();inval();kick()},150)});
+})();
+
+/* Animación SVG de nodos (Servicios): solo corre mientras está en pantalla */
+if("IntersectionObserver" in window){var nio=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle("run",e.isIntersecting)})});$$(".nodes").forEach(function(n){nio.observe(n)})}
+
+/* ===== Navegación ===== */
+var nav=$("#nav"),mb=$("#mb"),hd=$("#hd");
+mb.onclick=function(){var o=nav.classList.toggle("o");mb.setAttribute("aria-expanded",o)};
+$$("nav a").forEach(function(a){a.onclick=function(){nav.classList.remove("o");mb.setAttribute("aria-expanded","false")}});
+var sd=false;function sc(){var s=scrollY>20;if(s!==sd){sd=s;hd.classList.toggle("s",s)}}sc();addEventListener("scroll",sc,{passive:true});
+
+/* ===== Aparición al desplazarse ===== */
+/* Se activa un poco antes de entrar en pantalla (el contenido ya está visible al llegar) y lo que quedó por encima al saltar a un ancla o recargar a mitad de página se muestra sin animación */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){var t=e.target;
+ if(e.isIntersecting){t.classList.add("in");io.unobserve(t)}
+ else if(e.boundingClientRect.top<0){t.classList.add("ni","in");io.unobserve(t);setTimeout(function(){t.classList.remove("ni")},60)}
+})},{threshold:0,rootMargin:"0px 0px 14% 0px"});
+$$(".rv").forEach(function(el){io.observe(el)});
+
+/* ===== Tarjetas de servicios: hover con mouse, tarjeta centrada en pantallas táctiles ===== */
+(function(){
+ var cards=$$(".mod"),fine=matchMedia("(hover:hover) and (pointer:fine)").matches;
+ if(fine){cards.forEach(function(c){
+  c.addEventListener("pointerenter",function(){c.classList.add("act")});
+  var q=0,ev;c.addEventListener("pointermove",function(e){ev=e;if(q)return;q=requestAnimationFrame(function(){q=0;var r=c.getBoundingClientRect();c.style.setProperty("--mx",(ev.clientX-r.left)+"px");c.style.setProperty("--my",(ev.clientY-r.top)+"px")})},{passive:true});
+  c.addEventListener("pointerleave",function(){c.classList.remove("act")});
+ })}else{
+  var o=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle("act",e.isIntersecting)})},{rootMargin:"-40% 0px -40% 0px"});
+  cards.forEach(function(c){o.observe(c)});
+ }
+})();
+
+/* ===== Servicio preseleccionado ===== */
+$$("[data-s]").forEach(function(a){a.addEventListener("click",function(){$("select[name=s]").value=a.dataset.s})});
+
+/* ===== Ejemplos conceptuales ===== */
+var P=[
+["Páginas web","Sitio corporativo","Problema: una empresa sin presencia profesional online.","Incluye: diseño a medida, versión móvil, SEO básico, formulario y botón de WhatsApp.","Desarrollo web"],
+["Restaurantes","Tablero de pedidos","Problema: pedidos por WhatsApp que se pierden o se anotan mal.","Incluye: pedidos por estado (nuevo, en cocina, listo) y avisos al cliente.","Aplicaciones y sistemas"],
+["Aplicaciones comerciales","Caja y stock","Problema: precios y stock anotados a mano.","Incluye: catálogo de productos, precios, registro de ventas y resumen diario.","Aplicaciones y sistemas"],
+["Automatizaciones","De la consulta al seguimiento","Problema: consultas que se enfrían por falta de seguimiento.","Incluye: registro automático del contacto, aviso interno y recordatorio.","Automatización empresarial"],
+["Agentes de IA","Asistente de atención","Problema: consultas sin respuesta fuera de horario.","Incluye: respuestas sobre productos, toma de datos y derivación a una persona.","Agentes de IA"]];
+var dlg=$("#dlg");
+$$("[data-p]").forEach(function(b){b.onclick=function(){var d=P[b.dataset.p];$("#dc").textContent=d[0]+" · Ejemplo conceptual, no es un trabajo realizado";$("#dt").textContent=d[1];$("#dp").textContent=d[2];$("#df").textContent=d[3];$("#dgo").dataset.s=d[4];dlg.showModal()}});
+$("#dgo").onclick=function(){$("select[name=s]").value=this.dataset.s;dlg.close()};
+$("#dx").onclick=function(){dlg.close()};
+
+/* ===== Proceso ===== */
+new IntersectionObserver(function(e){if(e[0].isIntersecting)$("#pr").classList.add("in")},{threshold:.4}).observe($("#pr"));
+
+/* ===== Contacto ===== */
+if(WHATSAPP)$("#wa").href="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent("Hola BANDES, quiero hacer una consulta.");
+if(EMAIL){$("#mail").href="mailto:"+EMAIL;$("#mail").textContent=EMAIL}
+if(!WHATSAPP||!EMAIL)$("#pend").hidden=false;
+/* Formulario: validar -> revisar -> el visitante confirma abriendo WhatsApp. Nunca se simula un envío. */
+(function(){
+ var f=$('#f'),st=$('#st'),go=$('#go'),cf=$('#cf'),msg='',touched={};
+ var CHECK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+ var cfg={WhatsApp:['Número de WhatsApp','tel','+54 9 11 1234 5678'],Llamada:['Número de teléfono','tel','+54 11 1234 5678'],Correo:['Correo electrónico','email','nombre@empresa.com']};
+ var chk={
+  n:function(v){return v.trim().length<2?'Escribí tu nombre (mínimo 2 letras).':''},
+  e:function(v){return v.trim().length<2?'Indicá el nombre de tu empresa o emprendimiento. Si todavía no tiene nombre, escribí «Personal».':''},
+  m:function(v){var l=v.trim().length;return l<20?'Contanos un poco más sobre el proyecto (mínimo 20 caracteres, llevás '+l+').':''},
+  d:function(v){v=v.trim();var mail=f.c.value==='Correo';
+   if(!v)return mail?'Ingresá tu correo electrónico.':'Ingresá tu número de teléfono.';
+   if(mail)return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)?'':'El correo no parece válido. Probá con el formato nombre@dominio.com.';
+   var n=v.replace(/\D/g,'').length;return /^[+\d\s()\-]+$/.test(v)&&n>=8&&n<=15?'':'Ingresá un número válido con código de área (entre 8 y 15 dígitos).'}
+ };
+ function show(k){var el=f.elements[k],er=$('#x-'+k),m=chk[k](el.value);er.textContent=m;er.classList.toggle('on',!!m);el.setAttribute('aria-invalid',m?'true':'false');return !m}
+ Object.keys(chk).forEach(function(k){var el=f.elements[k];el.addEventListener('blur',function(){touched[k]=1;show(k)});el.addEventListener('input',function(){if(touched[k])show(k)})});
+ f.m.addEventListener('input',function(){$('#c-m').textContent=f.m.value.length+' / 800'});
+ function medio(){var c=cfg[f.c.value];$('#l-d').textContent=c[0];f.d.type=c[1];f.d.inputMode=c[1]==='email'?'email':'tel';f.d.autocomplete=c[1];f.d.placeholder=c[2];if(touched.d)show('d')}
+ f.querySelectorAll('[name=c]').forEach(function(r){r.addEventListener('change',medio)});medio();
+ function v(k){return f.elements[k].value.trim()}
+ function build(){
+  msg=['Hola BANDES, quiero hacer una consulta.','Nombre: '+v('n'),'Empresa o emprendimiento: '+v('e'),'Servicio de interés: '+f.s.value,'Medio de contacto: '+f.c.value+' ('+v('d')+')','Proyecto: '+v('m')].join('\n');
+  var sum=$('#sum');sum.textContent='';
+  [['Nombre',v('n')],['Empresa',v('e')],['Servicio',f.s.value],['Contacto',f.c.value+': '+v('d')],['Proyecto',v('m')]].forEach(function(r){var d=document.createElement('div'),a=document.createElement('dt'),b=document.createElement('dd');a.textContent=r[0];b.textContent=r[1];d.appendChild(a);d.appendChild(b);sum.appendChild(d)});
+  cf.textContent='';
+  if(WHATSAPP){go.href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(msg);go.removeAttribute('aria-disabled');$('#nt').textContent='Todavía no se envió nada. Al abrir WhatsApp vas a ver tu mensaje ya escrito; la consulta se envía cuando presionás Enviar en WhatsApp.'}
+  else{go.href='#contacto';go.setAttribute('aria-disabled','true');$('#nt').textContent='Todavía no se envió nada. El número de WhatsApp de BANDES está pendiente de configuración, por eso no se puede abrir el chat. Podés copiar el mensaje y enviarlo manualmente.'}
+ }
+ f.addEventListener('submit',function(e){
+  e.preventDefault();var bad=[];
+  ['n','e','m','d'].forEach(function(k){touched[k]=1;if(!show(k))bad.push(k)});
+  if(bad.length){st.textContent='Revisá '+(bad.length===1?'el campo marcado':'los '+bad.length+' campos marcados')+' antes de continuar.';f.elements[bad[0]].focus();return}
+  st.textContent='';build();f.classList.add('reviewing');$('#rh').focus();
+ });
+ go.addEventListener('click',function(e){
+  if(!WHATSAPP){e.preventDefault();cf.textContent='No se envió nada: falta configurar el número de WhatsApp.';return}
+  cf.innerHTML=CHECK+'<span>Abrimos WhatsApp con tu mensaje listo. Tu consulta se envía recién cuando presionás Enviar en WhatsApp.</span>';
+ });
+ $('#cp').addEventListener('click',function(){
+  var ok=function(){cf.innerHTML=CHECK+'<span>Mensaje copiado. Pegalo en el chat de WhatsApp para enviarlo.</span>'};
+  if(navigator.clipboard)navigator.clipboard.writeText(msg).then(ok,function(){cf.textContent='No pudimos copiarlo automáticamente. Seleccioná el resumen y copialo a mano.'});
+  else cf.textContent='Tu navegador no permite copiar automáticamente. Seleccioná el resumen y copialo a mano.';
+ });
+ $('#ed').addEventListener('click',function(){f.classList.remove('reviewing');cf.textContent='';f.n.focus()});
+})();
+
+/* ===== Planes de desarrollo web: contratación por WhatsApp, comparador y preguntas frecuentes ===== */
+(function(){
+ var PL={
+  basic:"Hola, BANDES. Me interesa contratar el Plan Basic de desarrollo web de $150.000. Quisiera recibir más información.",
+  business:"Hola, BANDES. Me interesa el Plan Business de desarrollo web de $280.000. Quisiera comenzar mi proyecto.",
+  premium:"Hola, BANDES. Quisiera recibir información y un presupuesto sobre el Plan Premium de desarrollo web, con valor desde $650.000 según el alcance del proyecto."
+ };
+ /* Reutiliza la constante WHATSAPP del script. Si todavía no está definida, el botón lleva al formulario de contacto
+    (servicio «Desarrollo web» ya elegido por el manejador [data-s]) con el mensaje del plan escrito; nunca se simula un envío. */
+ var ta=$("textarea[name=m]");
+ ta.addEventListener("input",function(e){if(e.isTrusted)delete ta.dataset.auto});
+ $$("[data-plan]").forEach(function(a){
+  var m=PL[a.dataset.plan];
+  if(WHATSAPP){a.href="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(m);a.target="_blank";a.rel="noopener"}
+  else a.addEventListener("click",function(){
+   if(!ta.value.trim()||ta.dataset.auto){ta.value=m;ta.dataset.auto="1";ta.dispatchEvent(new Event("input"))}
+  });
+ });
+ if(!WHATSAPP)$("#pl-pend").hidden=false;
+ /* Luz del borde que sigue al cursor (solo mouse), igual que en las tarjetas de servicios */
+ if(matchMedia("(hover:hover) and (pointer:fine)").matches)$$(".plan").forEach(function(c){var q=0,ev;c.addEventListener("pointermove",function(e){ev=e;if(q)return;q=requestAnimationFrame(function(){q=0;var r=c.getBoundingClientRect();c.style.setProperty("--mx",(ev.clientX-r.left)+"px");c.style.setProperty("--my",(ev.clientY-r.top)+"px")})},{passive:true})});
+ /* Detalles de cada plan: cerrados al cargar; el botón alterna el texto y el estado accesible */
+ $$(".pl-tg").forEach(function(b){b.addEventListener("click",function(){
+  var c=b.closest(".plan"),o=c.classList.toggle("x");b.setAttribute("aria-expanded",o);b.firstElementChild.textContent=o?"Ocultar detalles":"Ver detalles";
+ })});
+ /* El fondo detecta solo los cambios de alto (ResizeObserver): no hace falta avisarle */
+ /* Acordeón de preguntas frecuentes */
+ $$(".fq-q").forEach(function(b){b.addEventListener("click",function(){
+  var i=b.closest(".fq-i"),o=i.classList.toggle("o");b.setAttribute("aria-expanded",o);
+ })});
+})();
+
+/* ===== Automatización empresarial: precios en USD, prueba gratuita, contratación y consulta por WhatsApp, desplegable ===== */
+(function(){
+ var C=AUTOMATIZACION,card=$("#au-card");if(!card)return;
+ var ta=$("textarea[name=m]");
+ function ok(n){return typeof n==="number"&&isFinite(n)&&n>0}
+ function fmt(n){var s=Math.abs(n%1)<1e-9?String(Math.round(n)):n.toFixed(2).replace(".",",");return s.replace(/\B(?=(\d{3})+(?!\d))/g,".")}
+ function money(n){return C.moneda+" "+fmt(n)}
+ function items(ul,list){ul.textContent="";list.forEach(function(t){var li=document.createElement("li");li.textContent=t;ul.appendChild(li)});ul.hidden=!list.length}
+ function link(a,msg){
+  a.dataset.msg=msg;
+  if(WHATSAPP){a.href="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg);a.target="_blank";a.rel="noopener"}
+  else{a.href="#contacto";a.removeAttribute("target");a.removeAttribute("rel")}
+ }
+ var inc=C.incluye||[],mset=ok(C.mensual),aset=ok(C.anual),sv=mset&&aset&&C.anual<12*C.mensual;
+ /* Mensual */
+ var mAmt=$("#au-m-amt");mAmt.textContent=mset?money(C.mensual):"Consultar precio";mAmt.classList.toggle("q",!mset);$("#au-m-unit").textContent=mset?"/ mes":"";
+ items($("#au-m-list"),["Acceso a la aplicación"].concat(inc));
+ var mc=$("#au-m-cta");mc.textContent=mset?"Contratar plan mensual":"Consultar por WhatsApp";
+ link(mc,mset?"Hola, BANDES. Quiero contratar la automatización empresarial con pago mensual. ¿Me indican los pasos para empezar?":"Hola, BANDES. Quiero consultar el precio de la automatización empresarial con pago mensual. ¿Me indican los pasos para empezar?");
+ /* Anual: pago completo por adelantado; el importe por mes es solo una referencia (anual ÷ 12), no una cuota */
+ var aAmt=$("#au-a-amt");aAmt.textContent=aset?money(C.anual/12):"Consultar precio";aAmt.classList.toggle("q",!aset);$("#au-a-unit").textContent=aset?"/ mes":"";
+ $("#au-a-year").hidden=!aset;$("#au-a-year").textContent=aset?money(C.anual)+" por año":"";$("#au-a-pay").hidden=!aset;
+ /* ahorro, descuento y etiqueta solo si el importe anual es realmente menor que 12 mensualidades */
+ var save=$("#au-save");save.hidden=!sv;save.textContent=sv?"Ahorrás "+money(12*C.mensual-C.anual)+" al año.":"";
+ $("#au-badge").hidden=!sv;
+ var pct=sv?Math.round(100*(12*C.mensual-C.anual)/(12*C.mensual)):0;
+ items($("#au-a-list"),(sv&&pct>0?[pct+"% de descuento respecto al pago mensual."]:[]).concat(["Acceso durante 12 meses."],inc));
+ var ac=$("#au-a-cta");ac.textContent=aset?"Contratar plan anual":"Consultar por WhatsApp";
+ link(ac,aset?"Hola, BANDES. Quiero contratar la automatización empresarial con pago anual. ¿Me indican los pasos para empezar?":"Hola, BANDES. Quiero consultar el precio de la automatización empresarial con pago anual. ¿Me indican los pasos para empezar?");
+ /* Prueba gratuita: solo se solicita por WhatsApp; no se piden datos de pago ni se activa ninguna suscripción */
+ var D=C.pruebaDias,tr=$("#au-trial");tr.hidden=!(D>0);
+ if(D>0){$(".au-tk").textContent=D+" "+(D===1?"DÍA":"DÍAS")+" DE PRUEBA GRATUITA";link($("[data-au=trial]"),"Hola, BANDES. Quiero comenzar mis "+D+" días de prueba gratuita de la aplicación de automatización empresarial.")}
+ /* Implementación inicial (separada de la suscripción) */
+ var im=$("#au-impl");im.hidden=!C.implementacion;im.textContent=C.implementacion?"Implementación inicial: "+C.implementacion+".":"";
+ /* Sin número de WhatsApp configurado los botones llevan al formulario de contacto (servicio ya elegido por [data-s]) con el mensaje escrito; nunca se simula un envío, una prueba ni un pago */
+ $$("[data-au]").forEach(function(a){a.addEventListener("click",function(){if(!WHATSAPP&&(!ta.value.trim()||ta.dataset.auto)){ta.value=a.dataset.msg;ta.dataset.auto="1";ta.dispatchEvent(new Event("input"))}})});
+ if(!WHATSAPP)$("#au-pend").hidden=false;
+ /* Estado de cada función: nada en desarrollo se presenta como disponible */
+ $$("[data-fn]").forEach(function(li){var s=C.funciones&&C.funciones[li.dataset.fn];
+  if(s==="oculta")li.remove();
+  else if(s==="implementacion"){var t=document.createElement("span");t.className="au-st";t.textContent="Disponible según implementación";li.appendChild(t)}
+ });
+ /* Pregunta «Qué incluye la mensualidad»: sale de la misma configuración */
+ var box=$("#au-incl"),ul=document.createElement("ul"),p0=document.createElement("p");box.textContent="";
+ p0.textContent="La mensualidad incluye:";items(ul,["Acceso a la aplicación"].concat(inc));box.appendChild(p0);box.appendChild(ul);
+ /* Luz del borde que sigue al cursor (solo mouse) */
+ if(matchMedia("(hover:hover) and (pointer:fine)").matches){var q=0,ev;card.addEventListener("pointermove",function(e){ev=e;if(q)return;q=requestAnimationFrame(function(){q=0;var r=card.getBoundingClientRect();card.style.setProperty("--mx",(ev.clientX-r.left)+"px");card.style.setProperty("--my",(ev.clientY-r.top)+"px")})},{passive:true})}
+ var tg=$("#au-tg");tg.addEventListener("click",function(){var o=card.classList.toggle("x");tg.setAttribute("aria-expanded",o);tg.firstElementChild.textContent=o?"Ocultar funcionalidades":"Ver funcionalidades"});
+})();
+
+/* ===== Submenú «Productos»: abre con clic/toque o teclado y se cierra al elegir, al hacer clic fuera o con Esc ===== */
+(function(){
+ var dd=$("#dd"),b=$("#dd-b"),m=$("#dd-m");if(!dd)return;
+ var links=[].slice.call(m.querySelectorAll("a"));
+ function isOpen(){return dd.classList.contains("o")}
+ function set(o){dd.classList.toggle("o",o);b.setAttribute("aria-expanded",o)}
+ b.addEventListener("click",function(){set(!isOpen())});
+ document.addEventListener("click",function(e){if(isOpen()&&!dd.contains(e.target))set(false)});
+ m.addEventListener("click",function(e){if(e.target.closest("a"))set(false)});
+ dd.addEventListener("keydown",function(e){
+  var k=e.key,i=links.indexOf(document.activeElement);
+  if(k==="Escape"&&isOpen()){set(false);b.focus()}
+  else if(k==="ArrowDown"){e.preventDefault();if(!isOpen())set(true);links[(i+1)%links.length].focus()}
+  else if(k==="ArrowUp"&&isOpen()){e.preventDefault();links[i<=0?links.length-1:i-1].focus()}
+  else if(k==="Home"&&i>=0){e.preventDefault();links[0].focus()}
+  else if(k==="End"&&i>=0){e.preventDefault();links[links.length-1].focus()}
+ });
+ dd.addEventListener("focusout",function(e){if(e.relatedTarget&&!dd.contains(e.relatedTarget))set(false)});
+ $("#mb").addEventListener("click",function(){set(false)});/* el menú móvil siempre se reabre con el submenú plegado */
+ addEventListener("resize",function(){set(false)});
+})();
+
+/* ===== Botón global de WhatsApp: usa el número ya configurado (WHATSAPP) ===== */
+(function(){
+ var f=$("#wa-fab");if(!f)return;
+ var msg="Hola, BANDES. Estoy interesado en conocer más sobre sus servicios y soluciones digitales.",ta=$("textarea[name=m]");
+ if(WHATSAPP){f.href="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg);f.target="_blank";f.rel="noopener"}
+ /* Sin número configurado lleva al formulario de contacto con el mensaje escrito; nunca simula un envío */
+ else f.addEventListener("click",function(){if(!ta.value.trim()||ta.dataset.auto){ta.value=msg;ta.dataset.auto="1";ta.dispatchEvent(new Event("input"))}});
+ /* Mientras se escribe en el formulario se oculta, para no tapar los campos ni el botón de envío */
+ var fld=/^(INPUT|TEXTAREA|SELECT)$/;
+ document.addEventListener("focusin",function(e){if(fld.test(e.target.tagName))f.classList.add("off")});
+ document.addEventListener("focusout",function(e){if(fld.test(e.target.tagName))f.classList.remove("off")});
+ /* Tras el Hero el botón se reduce al ícono (solo en pantallas anchas); con el mouse o el teclado vuelve a mostrar el texto */
+ var cq=0;function cmp(){cq=0;f.classList.toggle("compact",innerWidth>700&&scrollY>innerHeight*.45)}
+ addEventListener("scroll",function(){if(!cq)cq=requestAnimationFrame(cmp)},{passive:true});addEventListener("resize",cmp);cmp();
+})();
+</script>
+<!-- Asistente virtual BANDES (módulos independientes: si no cargan, la web funciona igual) -->
+<script defer src="Assistant/config.js"></script>
+<script defer src="Assistant/knowledge.js"></script>
+<script defer src="Assistant/brain-local.js"></script>
+<script defer src="Assistant/brain-remote.js"></script>
+<script defer src="Assistant/viewer3d.js"></script>
+<script defer src="Assistant/assistant.js"></script>
+</body>
+</html>
